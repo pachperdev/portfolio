@@ -18,6 +18,9 @@ void main() {
     expect(find.text('Mobile Tech Lead'), findsOneWidget);
     expect(find.text('Trayectoria'), findsWidgets);
 
+    // Standalone (non-embedded): no extra top inset is injected.
+    expect(tester.getTopLeft(find.text('PORTAFOLIO')).dy, lessThan(56));
+
     // Visit every tab; overflow or build errors would fail the test.
     final tabs = ['Trayectoria', 'Proyectos', 'Skills', 'Llaves', 'Inicio'];
     for (final tab in tabs) {
@@ -56,6 +59,24 @@ void main() {
       await tester.pump(const Duration(seconds: 2));
     }
 
+    expect(find.text('Mauricio Andrés Pacheco Pérez'), findsOneWidget);
+  });
+
+  testWidgets('Embed mode keeps headers clear of the phone-frame notch',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const PortfolioApp(embedded: true));
+    await tester.pump(const Duration(seconds: 2));
+
+    // SafeArea consumes the injected inset: the header starts below the
+    // notch region on every screen (home shown here).
+    expect(
+      tester.getTopLeft(find.text('PORTAFOLIO')).dy,
+      greaterThanOrEqualTo(56),
+    );
     expect(find.text('Mauricio Andrés Pacheco Pérez'), findsOneWidget);
   });
 }

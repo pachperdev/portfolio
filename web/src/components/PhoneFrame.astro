@@ -11,7 +11,8 @@ const t = profile[locale].phone;
 // The Flutter web build is copied into public/app/ at integration time.
 // Until then the poster below is the only thing visitors see — the iframe
 // is injected on demand, so a missing /app/ never affects this page.
-const APP_URL = '/app/index.html';
+// ?embed=1 tells the app to pad its top content below the frame's notch.
+const APP_URL = '/app/index.html?embed=1';
 ---
 
 <div class="phone" data-phone data-app-url={APP_URL} data-iframe-title={t.iframeTitle}>
@@ -436,7 +437,7 @@ const APP_URL = '/app/index.html';
         return;
       }
 
-      const appUrl = phone.dataset.appUrl ?? '/app/index.html';
+      const appUrl = phone.dataset.appUrl ?? '/app/index.html?embed=1';
       phone.classList.add('is-loading');
       loading?.removeAttribute('hidden');
 

@@ -446,17 +446,20 @@ abstract final class ProfileData {
       monogram: 'C',
       name: Localized.same('Creditop'),
       tagline: Localized(
-        es: 'Crédito digital, de cero a producción',
-        en: 'Digital credit, from zero to production',
+        es: 'Hacia un mundo sin barreras financieras',
+        en: 'Toward a world without financial barriers',
       ),
       description: Localized(
         es: 'App construida desde cero hasta su lanzamiento público: '
             'Flutter, Clean Architecture, MVVM e integraciones nativas en '
             'Kotlin/Swift, con CI/CD y releases continuos en App Store y '
-            'Google Play.',
+            'Google Play. La app es la puerta de entrada a la plataforma '
+            'que conecta usuarios, comercios y entidades de crédito.',
         en: 'App built from scratch to public launch: Flutter, Clean '
             'Architecture, MVVM and native Kotlin/Swift integrations, with '
-            'CI/CD and continuous releases on the App Store and Google Play.',
+            'CI/CD and continuous releases on the App Store and Google Play. '
+            'The app is the front door to the platform connecting users, '
+            'merchants, and lenders.',
       ),
       tech: ['Flutter', 'Clean Architecture', 'MVVM', 'Kotlin · Swift', 'CI/CD'],
       links: [
