@@ -1,0 +1,10 @@
+# Supply-chain mitigation: quarantine newly published package versions
+# for 7 days (10080 minutes) before pnpm will resolve to them.
+minimumReleaseAge: 10080
+
+# Dependency lifecycle scripts stay blocked (pnpm default). esbuild and sharp
+# ship platform binaries via optionalDependencies, so their install scripts
+# are not needed.
+allowBuilds:
+  esbuild: false
+  sharp: false

@@ -1,0 +1,19 @@
+{
+  "name": "pachper-portfolio-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.3",
+    "@fontsource-variable/bricolage-grotesque": "5.2.10",
+    "@fontsource-variable/public-sans": "5.2.7",
+    "@fontsource/jetbrains-mono": "5.2.8",
+    "astro": "5.18.2"
+  }
+}

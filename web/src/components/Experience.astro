@@ -1,0 +1,143 @@
+---
+import { profile, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = profile[locale].experience;
+---
+
+<section class="section" id="experience">
+  <div class="container">
+    <p class="eyebrow" data-reveal>{t.eyebrow}</p>
+    <h2 class="section-title" data-reveal>{t.title}</h2>
+
+    <ol class="timeline">
+      {
+        t.entries.map((entry) => (
+          <li class="entry" data-reveal>
+            <span class="node" aria-hidden="true"></span>
+            <header class="entry-head">
+              <h3>{entry.org}</h3>
+              <p class="dates mono-nums">{entry.dates}</p>
+            </header>
+            <p class="role">
+              {entry.role}
+              <span class="location"> · {entry.location}</span>
+            </p>
+            <ul class="bullets">
+              {entry.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+
+  /* Hairline spine */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 7px;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .entry {
+    position: relative;
+    padding-left: clamp(36px, 5vw, 52px);
+    padding-bottom: clamp(40px, 6vw, 64px);
+  }
+
+  .entry:last-child {
+    padding-bottom: 0;
+  }
+
+  .node {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+
+  .entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 20px;
+  }
+
+  .entry-head h3 {
+    font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+    font-weight: 640;
+  }
+
+  .dates {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0;
+  }
+
+  .role {
+    margin-top: 6px;
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+
+  .location {
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .bullets {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 9px;
+  }
+
+  .bullets li {
+    position: relative;
+    padding-left: 22px;
+    color: var(--muted);
+    font-size: 0.96rem;
+    max-width: 72ch;
+  }
+
+  .bullets li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--accent);
+    transform: rotate(45deg);
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+import { profile, SITE, type Locale } from '../data/profile';
+import PhoneFrame from './PhoneFrame.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = profile[locale];
+---
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow" data-reveal>{t.hero.eyebrow}</p>
+      <h1 data-reveal data-reveal-delay="1">{t.hero.headline}</h1>
+      <p class="hero-sub" data-reveal data-reveal-delay="2">{t.hero.sub}</p>
+
+      <div class="hero-ctas" data-reveal data-reveal-delay="3">
+        <a class="btn btn-primary" href="#phone-demo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z"></path>
+          </svg>
+          {t.hero.ctaApp}
+        </a>
+        <a
+          class="btn btn-ghost"
+          href={t.hero.cvHref}
+          download
+          aria-label={t.hero.cvAria}
+        >
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
+          </svg>
+          {t.hero.ctaCv}
+        </a>
+        <a class="btn btn-ghost" href={SITE.linkedin} rel="me noopener" target="_blank">
+          LinkedIn
+        </a>
+        <a class="btn btn-ghost" href={SITE.github} rel="me noopener" target="_blank">
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-phone" id="phone-demo" data-reveal data-reveal-delay="2">
+      <PhoneFrame locale={locale} />
+      <p class="hero-phone-caption">{t.hero.phoneCaption}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(56px, 8vw, 110px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Subtle fintech ground: faint grid + gold aura behind the phone */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(46% 60% at 76% 42%, color-mix(in srgb, var(--gold) 9%, transparent), transparent 70%),
+      linear-gradient(color-mix(in srgb, var(--line) 42%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--line) 42%, transparent) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      56px 56px,
+      56px 56px;
+    mask-image: radial-gradient(80% 90% at 50% 30%, black 30%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(40px, 6vw, 72px);
+    align-items: center;
+  }
+
+  @media (min-width: 920px) {
+    .hero-grid {
+      grid-template-columns: 1.08fr 0.92fr;
+    }
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 5.4vw, 3.7rem);
+    font-weight: 680;
+    margin-bottom: clamp(18px, 2.6vw, 26px);
+  }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: clamp(1.02rem, 1.6vw, 1.16rem);
+    max-width: 54ch;
+    margin-bottom: clamp(26px, 3.6vw, 38px);
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero-phone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    scroll-margin-top: 90px;
+  }
+
+  .hero-phone-caption {
+    font-size: 0.88rem;
+    color: var(--muted);
+    text-align: center;
+    max-width: 38ch;
+  }
+</style>

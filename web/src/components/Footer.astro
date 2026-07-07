@@ -1,0 +1,91 @@
+---
+import { profile, SITE, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = profile[locale].footer;
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-id">
+      <span class="monogram" aria-hidden="true">{SITE.monogram}</span>
+      <div>
+        <p class="footer-name">{SITE.name}</p>
+        <p class="footer-tagline">{t.tagline}</p>
+      </div>
+    </div>
+
+    <div class="footer-meta">
+      <p>{t.builtWith}</p>
+      <p class="mono-nums">© {year} {SITE.shortName}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(36px, 5vw, 56px);
+    background: var(--surface);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .footer-id {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--navy);
+    border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .footer-name {
+    font-family: var(--font-display);
+    font-weight: 640;
+    font-size: 1rem;
+  }
+
+  .footer-tagline {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+
+  .footer-meta {
+    text-align: right;
+    color: var(--muted);
+    font-size: 0.85rem;
+    display: grid;
+    gap: 4px;
+  }
+
+  @media (max-width: 560px) {
+    .footer-meta {
+      text-align: left;
+    }
+  }
+</style>

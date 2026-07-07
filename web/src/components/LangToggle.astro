@@ -1,0 +1,46 @@
+---
+import { profile, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = profile[locale];
+const targetHref = locale === 'es' ? '/en/' : '/';
+const targetLang = locale === 'es' ? 'en' : 'es';
+---
+
+<a
+  class="lang-toggle"
+  href={targetHref}
+  hreflang={targetLang}
+  lang={targetLang}
+  aria-label={t.nav.langToggleAria}
+>
+  {t.nav.langToggle}
+</a>
+
+<style>
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding-inline: 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .lang-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+</style>

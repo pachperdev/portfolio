@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Story from '../components/Story.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Skills from '../components/Skills.astro';
+import AiFirst from '../components/AiFirst.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import type { Locale } from '../data/profile';
+
+const locale: Locale = 'es';
+---
+
+<Base locale={locale}>
+  <Nav locale={locale} />
+  <main id="main">
+    <Hero locale={locale} />
+    <Story locale={locale} />
+    <Experience locale={locale} />
+    <Projects locale={locale} />
+    <Skills locale={locale} />
+    <AiFirst locale={locale} />
+    <Contact locale={locale} />
+  </main>
+  <Footer locale={locale} />
+</Base>

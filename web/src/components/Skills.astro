@@ -1,0 +1,87 @@
+---
+import { profile, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = profile[locale].skills;
+---
+
+<section class="section" id="skills">
+  <div class="container">
+    <p class="eyebrow" data-reveal>{t.eyebrow}</p>
+    <h2 class="section-title" data-reveal>{t.title}</h2>
+
+    <div class="groups">
+      {
+        t.groups.map((group, index) => (
+          <div class="group" data-reveal data-reveal-delay={String(index % 3)}>
+            <h3>{group.label}</h3>
+            <ul role="list">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .groups {
+    display: grid;
+    gap: clamp(18px, 2.6vw, 26px);
+  }
+
+  @media (min-width: 680px) {
+    .groups {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1020px) {
+    .groups {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .group {
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .group h3 {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .group li {
+    font-size: 0.86rem;
+    font-weight: 500;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+</style>

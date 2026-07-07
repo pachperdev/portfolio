@@ -1,0 +1,157 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/public-sans';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '../styles/global.css';
+import { profile, SITE, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = profile[locale];
+
+const site = Astro.site ?? new URL('https://pachperdev.dev');
+const canonical = new URL(locale === 'es' ? '/' : '/en/', site);
+const alternateEs = new URL('/', site);
+const alternateEn = new URL('/en/', site);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  alternateName: SITE.shortName,
+  jobTitle: SITE.jobTitle,
+  email: `mailto:${SITE.email}`,
+  url: site.toString(),
+  sameAs: [SITE.linkedin, SITE.github],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Cali',
+    addressCountry: 'CO',
+  },
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Creditop',
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Universidad del Norte',
+  },
+  knowsLanguage: ['es', 'en'],
+};
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="author" content={SITE.name} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es" href={alternateEs} />
+    <link rel="alternate" hreflang="en" href={alternateEn} />
+    <link rel="alternate" hreflang="x-default" href={alternateEs} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1526" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F7FB" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.shortName} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={t.meta.ogLocale} />
+    <meta property="og:locale:alternate" content={locale === 'es' ? 'en_US' : 'es_CO'} />
+    <!-- TODO: add og:image (1200x630 branded card) once the asset exists. -->
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Theme bootstrap: runs before first paint to avoid a flash.
+         Dark is the design default; the manual choice persisted in
+         localStorage wins over the OS preference. -->
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'light' || stored === 'dark') {
+            document.documentElement.dataset.theme = stored;
+          }
+        } catch (_) {
+          /* localStorage unavailable: fall back to OS preference */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.nav.skipToContent}</a>
+    <slot />
+
+    <!-- Scroll reveals: progressive enhancement. Content is fully visible
+         without JS; motion is skipped for prefers-reduced-motion users. -->
+    <script>
+      const reduceMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+      const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+
+      if (!reduceMotion && 'IntersectionObserver' in window && targets.length) {
+        const pending = new Set<Element>(targets);
+
+        const reveal = (el: Element) => {
+          el.classList.add('is-visible');
+          observer.unobserve(el);
+          pending.delete(el);
+        };
+
+        // Elements already above the viewport (deep links, anchor jumps)
+        // must reveal too: an instant jump can move the page in a single
+        // frame, so the observer never samples them as intersecting.
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+                reveal(entry.target);
+              }
+            }
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        for (const el of targets) {
+          el.classList.add('js-reveal');
+          observer.observe(el);
+        }
+
+        // Safety sweep for elements jumped past between observer samples.
+        let sweepScheduled = false;
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (sweepScheduled) return;
+            sweepScheduled = true;
+            requestAnimationFrame(() => {
+              sweepScheduled = false;
+              for (const el of pending) {
+                if (el.getBoundingClientRect().top < 0) reveal(el);
+              }
+            });
+          },
+          { passive: true }
+        );
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,116 @@
+---
+import { profile, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = profile[locale].aiFirst;
+---
+
+<section class="section" id="ai-first">
+  <div class="container">
+    <p class="eyebrow" data-reveal>{t.eyebrow}</p>
+    <h2 class="section-title" data-reveal>{t.title}</h2>
+
+    <blockquote class="manifesto" data-reveal>
+      <p>{t.manifesto}</p>
+    </blockquote>
+
+    <div class="principles">
+      {
+        t.principles.map((principle, index) => (
+          <div class="principle" data-reveal data-reveal-delay={String(index % 3)}>
+            <span class="index mono-nums" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3>{principle.title}</h3>
+            <p>{principle.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .manifesto {
+    margin: 0 0 clamp(32px, 5vw, 52px);
+    padding: clamp(26px, 4vw, 44px);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--navy) 65%, var(--surface)),
+      var(--surface) 75%
+    );
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .manifesto::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 45%;
+    height: 160%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--gold) 10%, transparent),
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+
+  .manifesto p {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+    font-weight: 560;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    max-width: 40ch;
+    color: var(--text);
+  }
+
+  .principles {
+    display: grid;
+    gap: clamp(18px, 2.6vw, 26px);
+  }
+
+  @media (min-width: 780px) {
+    .principles {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .principle {
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .index {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .principle h3 {
+    font-size: 1.08rem;
+    font-weight: 640;
+    margin-bottom: 10px;
+  }
+
+  .principle p {
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+</style>

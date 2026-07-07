@@ -1,0 +1,187 @@
+---
+import { profile, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = profile[locale].contact;
+---
+
+<section class="section" id="contact">
+  <div class="container">
+    <p class="eyebrow" data-reveal>{t.eyebrow}</p>
+    <h2 class="section-title" data-reveal>{t.title}</h2>
+    <p class="lede" data-reveal>{t.lede}</p>
+
+    <ul class="keys" role="list">
+      {
+        t.keys.map((key, index) => (
+          <li data-reveal data-reveal-delay={String(index % 3)}>
+            <a
+              class="key"
+              href={key.href}
+              rel={key.href.startsWith('mailto:') ? undefined : 'me noopener'}
+              target={key.href.startsWith('mailto:') ? undefined : '_blank'}
+            >
+              <span class="key-icon" aria-hidden="true">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="7.5" cy="15.5" r="4.5" />
+                  <path d="m11 12 10-10M16 7l3 3" />
+                </svg>
+              </span>
+              <span class="key-copy">
+                <span class="key-label">{key.label}</span>
+                <span class="key-value">{key.value}</span>
+              </span>
+              <span class="key-arrow" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="cv-row" data-reveal>
+      <span class="cv-label">{t.cvLabel}</span>
+      <a class="btn btn-ghost" href="/cv/CV-Mauricio-Pacheco-ES.pdf" download>
+        {t.cvEs}
+      </a>
+      <a class="btn btn-ghost" href="/cv/CV-Mauricio-Pacheco-EN.pdf" download>
+        {t.cvEn}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lede {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 58ch;
+    margin-bottom: clamp(28px, 4vw, 44px);
+  }
+
+  .keys {
+    list-style: none;
+    margin: 0 0 clamp(32px, 5vw, 48px);
+    padding: 0;
+    display: grid;
+    gap: 14px;
+    max-width: 640px;
+  }
+
+  .key {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .key:hover {
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .key,
+    .key:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+
+  .key-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .key-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .key-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  .key-value {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .key-arrow {
+    margin-left: auto;
+    color: var(--muted);
+    display: inline-flex;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .key:hover .key-arrow {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+
+  .cv-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cv-label {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-right: 6px;
+  }
+</style>

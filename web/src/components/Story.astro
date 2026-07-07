@@ -1,0 +1,101 @@
+---
+import { profile, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = profile[locale].story;
+---
+
+<section class="section" id="story">
+  <div class="container">
+    <p class="eyebrow" data-reveal>{t.eyebrow}</p>
+    <h2 class="section-title" data-reveal>{t.title}</h2>
+
+    <ol class="beats">
+      {
+        t.beats.map((beat, index) => (
+          <li class="beat" data-reveal data-reveal-delay={String(index % 3)}>
+            <p class="beat-eyebrow">{beat.eyebrow}</p>
+            <h3>{beat.title}</h3>
+            <p class="beat-body">{beat.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .beats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(20px, 3vw, 28px);
+  }
+
+  .beat {
+    position: relative;
+    padding: clamp(24px, 4vw, 40px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .beat::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent), transparent 85%);
+  }
+
+  .beat-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 12px;
+  }
+
+  .beat h3 {
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    font-weight: 640;
+    margin-bottom: 12px;
+  }
+
+  .beat-body {
+    color: var(--muted);
+    max-width: 68ch;
+  }
+
+  @media (min-width: 880px) {
+    .beat {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      column-gap: clamp(24px, 4vw, 48px);
+    }
+
+    .beat-eyebrow {
+      margin-bottom: 0;
+      padding-top: 6px;
+    }
+
+    .beat h3 {
+      grid-column: 2;
+    }
+
+    .beat-body {
+      grid-column: 2;
+    }
+  }
+</style>
