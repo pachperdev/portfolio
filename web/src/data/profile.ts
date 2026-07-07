@@ -167,8 +167,8 @@ export const profile: Record<Locale, LocaleContent> = {
     },
     hero: {
       eyebrow: 'Mobile Tech Lead · Fintech',
-      headline: 'Construyo las apps financieras que usan millones de colombianos.',
-      sub: 'Soy Mauricio Pacheco. Fui parte del equipo que llevó las llaves Bre-B a la app de Bancolombia y hoy lidero el desarrollo móvil de Creditop, una app que construí desde cero. Flutter · Kotlin · Swift, con una forma de trabajar AI-First.',
+      headline: 'Construyo las apps financieras que están abriendo el crédito en Latinoamérica.',
+      sub: 'Soy Mauricio Pacheco. Fui parte del equipo que llevó las llaves Bre-B a millones de clientes de Bancolombia. Hoy lidero el desarrollo móvil de Creditop: la plataforma que conecta usuarios, comercios y entidades de crédito para crear un mundo sin barreras financieras — de Colombia hacia toda la región. Flutter · Kotlin · Swift, con una forma de trabajar AI-First.',
       ctaApp: 'Probar la app',
       ctaCv: 'Descargar CV',
       cvHref: '/cv/CV-Mauricio-Pacheco-ES.pdf',
@@ -201,8 +201,8 @@ export const profile: Record<Locale, LocaleContent> = {
         },
         {
           eyebrow: '02 · Creditop',
-          title: 'De cero a producción como Mobile Tech Lead',
-          body: 'En Creditop llegué cuando el equipo de tecnología estaba naciendo y construí la app desde cero hasta su lanzamiento en App Store y Google Play. Como Tech Lead me muevo en toda la cadena: arquitectura (Flutter, Clean Architecture, MVVM), integraciones nativas en Kotlin y Swift, decisiones de producto y diseño, y priorización del roadmap con métricas. En un país donde solo 1 de cada 3 adultos accede a crédito formal, ese trabajo tiene sentido.',
+          title: 'De cero a producción — y de Colombia a la región',
+          body: 'En Creditop lidero el desarrollo móvil y llevé la app de cero a producción pública: arquitectura (Flutter, Clean Architecture), decisiones de producto y de arquitectura en toda la cadena. Creditop conecta usuarios, comercios y entidades de crédito en una sola plataforma, con una misión clara: un mundo sin barreras financieras. La app móvil es la puerta de entrada, y el camino va de Colombia hacia toda la región.',
         },
         {
           eyebrow: '03 · AI-First',
@@ -284,7 +284,7 @@ export const profile: Record<Locale, LocaleContent> = {
           name: 'Creditop',
           tagline: 'App de crédito construida desde cero',
           description:
-            'La app móvil de Creditop, la plataforma que conecta a los colombianos con opciones reales de crédito. Arquitectura, integraciones nativas, CI/CD y lanzamiento: construida desde el primer commit hasta las tiendas.',
+            'Construida desde el primer commit hasta las tiendas: arquitectura (Flutter, Clean Architecture), integraciones nativas en Kotlin/Swift, CI/CD y lanzamiento. La app es la puerta de entrada a la plataforma que conecta usuarios, comercios y entidades de crédito.',
           tags: ['Flutter', 'Clean Architecture', 'Kotlin', 'Swift', 'CI/CD'],
           links: [
             { label: 'App Store', href: STORE_LINKS.creditopAppStore },
@@ -446,8 +446,8 @@ export const profile: Record<Locale, LocaleContent> = {
     },
     hero: {
       eyebrow: 'Mobile Tech Lead · Fintech',
-      headline: 'I build the financial apps millions of Colombians use.',
-      sub: "I'm Mauricio Pacheco. I was part of the team that brought the Bre-B payment keys to the Bancolombia app, and today I lead mobile development at Creditop with an app I built from scratch. Flutter · Kotlin · Swift, with an AI-First way of working.",
+      headline: 'I build the financial apps opening up credit across Latin America.',
+      sub: "I'm Mauricio Pacheco. I was part of the team that brought Bre-B payment keys to millions of Bancolombia customers. Today I lead mobile development at Creditop: the platform connecting users, merchants, and lenders to create a world without financial barriers — from Colombia to the wider region. Flutter · Kotlin · Swift, with an AI-First way of working.",
       ctaApp: 'Try the app',
       ctaCv: 'Download CV',
       cvHref: '/cv/CV-Mauricio-Pacheco-EN.pdf',
@@ -480,8 +480,8 @@ export const profile: Record<Locale, LocaleContent> = {
         },
         {
           eyebrow: '02 · Creditop',
-          title: 'From zero to production as Mobile Tech Lead',
-          body: 'At Creditop I joined when the tech team was just being born and built the app from scratch to its launch on the App Store and Google Play. As Tech Lead I work across the whole chain: architecture (Flutter, Clean Architecture, MVVM), native integrations in Kotlin and Swift, product and design decisions, and metrics-driven roadmap prioritization. In a country where only 1 in 3 adults has access to formal credit, that work matters.',
+          title: 'From zero to production — and from Colombia to the region',
+          body: 'At Creditop I lead mobile development and took the app from zero to public production: architecture (Flutter, Clean Architecture), plus product and architecture decisions across the whole chain. Creditop connects users, merchants, and lenders on a single platform, with one clear mission: a world without financial barriers. The mobile app is the front door, and the road runs from Colombia to the wider region.',
         },
         {
           eyebrow: '03 · AI-First',
@@ -563,7 +563,7 @@ export const profile: Record<Locale, LocaleContent> = {
           name: 'Creditop',
           tagline: 'A credit app built from scratch',
           description:
-            "Creditop's mobile app — the platform connecting Colombians with real credit options. Architecture, native integrations, CI/CD, and launch: built from the first commit all the way to the stores.",
+            "Built from the first commit all the way to the stores: architecture (Flutter, Clean Architecture), native integrations in Kotlin/Swift, CI/CD, and launch. The app is the front door to the platform connecting users, merchants, and lenders.",
           tags: ['Flutter', 'Clean Architecture', 'Kotlin', 'Swift', 'CI/CD'],
           links: [
             { label: 'App Store', href: STORE_LINKS.creditopAppStore },
