@@ -1,0 +1,26 @@
+# Node / Astro
+node_modules/
+web/dist/
+web/.astro/
+
+# Flutter / Dart
+app/.dart_tool/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/ios/Pods/
+app/ios/.symlinks/
+app/android/.gradle/
+app/android/local.properties
+
+# FVM
+app/.fvm/
+
+# Built Flutter web copied into the site (regenerated from app/)
+web/public/app/
+
+# OS / editor
+.DS_Store
+*.iml
+.idea/
+.vscode/
