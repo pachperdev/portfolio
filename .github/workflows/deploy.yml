@@ -1,0 +1,97 @@
+# Deploy the integrated site (Astro + embedded Flutter app) to Cloudflare Pages.
+#
+# Why build here instead of on Cloudflare: Cloudflare Pages' build image has no
+# Flutter toolchain, so the site can't be built end-to-end on their side. We
+# build everything in Actions (Flutter first, then Astro) and deploy the final
+# web/dist artifact with Wrangler (Direct Upload).
+#
+# Pushes to main auto-deploy to https://pachperdev.pages.dev — plus manual runs
+# via workflow_dispatch. Required repo secrets (see README "Deploy" for the
+# one-time setup): CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+#
+# All third-party actions are pinned by major version.
+name: Deploy to Cloudflare Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+# Least-privilege token: deployment auth goes through Cloudflare secrets,
+# the GitHub token only needs to read the repo.
+permissions:
+  contents: read
+
+# One deployment at a time; never cancel an in-progress publish.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- Flutter app: built first because the site embeds it ---
+      # Resolve the Flutter version from the FVM pin (app/.fvmrc) so CI always
+      # matches local dev. Falls back to the hardcoded DEFAULT when the pin is
+      # absent — keep DEFAULT in sync with app/.fvmrc.
+      - name: Resolve Flutter version
+        id: flutter
+        run: |
+          DEFAULT=3.41.5
+          if [ -f app/.fvmrc ]; then
+            VERSION="$(jq -r '.flutter // empty' app/.fvmrc)"
+          fi
+          echo "version=${VERSION:-$DEFAULT}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.flutter.outputs.version }}
+          channel: stable
+          cache: true
+
+      # --no-source-maps: production embed doesn't need Dart source maps.
+      - name: Build Flutter web
+        working-directory: app
+        run: flutter build web --release --base-href /app/ --no-source-maps
+
+      # web/public/app/ is gitignored — it's a build artifact. Recreate it here
+      # so Astro bundles the live app into the final dist.
+      - name: Copy app build into site
+        run: |
+          mkdir -p web/public/app
+          cp -R app/build/web/. web/public/app/
+
+      # --- Astro site ---
+      # pnpm must be installed before setup-node so the pnpm cache can resolve.
+      - name: Set up pnpm 11
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: web
+        run: pnpm install --frozen-lockfile
+
+      - name: Build site
+        working-directory: web
+        run: pnpm build
+
+      # --- Publish web/dist to the `pachperdev` Pages project ---
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy web/dist --project-name=pachperdev
