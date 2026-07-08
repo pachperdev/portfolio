@@ -71,8 +71,9 @@ const t = profile[locale];
     border-color: var(--accent);
   }
 
-  /* Dark shows the moon; light shows the sun. Driven purely by tokens'
-     color-scheme so the manual override and the OS preference both work. */
+  /* Dark (the default) shows the moon; light shows the sun. Light only
+     exists as the explicit [data-theme='light'] override — the OS
+     preference never switches the theme. */
   .icon-sun {
     display: none;
   }
@@ -83,30 +84,28 @@ const t = profile[locale];
   :global(:root[data-theme='light']) .icon-sun {
     display: block;
   }
-
-  @media (prefers-color-scheme: light) {
-    :global(:root:not([data-theme='dark'])) .icon-moon {
-      display: none;
-    }
-    :global(:root:not([data-theme='dark'])) .icon-sun {
-      display: block;
-    }
-  }
 </style>
 
 <script>
-  const query = window.matchMedia('(prefers-color-scheme: light)');
+  // Dark is the default: anything other than the explicit 'light'
+  // override counts as dark. The OS preference is never consulted.
+  const currentTheme = (): 'light' | 'dark' =>
+    document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 
-  const currentTheme = (): 'light' | 'dark' => {
-    const explicit = document.documentElement.dataset.theme;
-    if (explicit === 'light' || explicit === 'dark') return explicit;
-    return query.matches ? 'light' : 'dark';
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  const applyTheme = (theme: 'light' | 'dark') => {
+    document.documentElement.dataset.theme = theme;
+    themeColorMeta?.setAttribute(
+      'content',
+      theme === 'light' ? '#F4F7FB' : '#0B1526'
+    );
   };
 
   for (const button of document.querySelectorAll('[data-theme-toggle]')) {
     button.addEventListener('click', () => {
       const next = currentTheme() === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
+      applyTheme(next);
       try {
         localStorage.setItem('theme', next);
       } catch {

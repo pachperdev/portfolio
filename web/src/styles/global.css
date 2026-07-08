@@ -1,7 +1,8 @@
 /* ------------------------------------------------------------------ */
 /* Design tokens — fintech-premium: navy ground, gold accent.          */
-/* Dark is the default theme; light activates via prefers-color-scheme */
-/* or the manual toggle ([data-theme] wins over the media query).      */
+/* Dark is THE default for every first-time visitor, regardless of OS  */
+/* preference. Light applies only via the explicit manual toggle       */
+/* ([data-theme='light'], persisted in localStorage).                  */
 /* ------------------------------------------------------------------ */
 
 :root {
@@ -29,25 +30,6 @@
   --radius-lg: 22px;
 
   color-scheme: dark;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) {
-    --bg: #f4f7fb;
-    --surface: #ffffff;
-    --surface-2: #eaf0f8;
-    --text: #16233a;
-    --muted: #5b6b82;
-    --accent: #b77e14;
-    --accent-ink: #ffffff;
-    --line: #dce4ef;
-    --navy: #1f3a5f;
-
-    --shadow-soft: 0 8px 40px rgba(22, 35, 58, 0.1);
-    --glow-accent: 0 0 60px rgba(183, 126, 20, 0.08);
-
-    color-scheme: light;
-  }
 }
 
 :root[data-theme='light'] {
