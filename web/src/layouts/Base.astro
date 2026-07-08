@@ -1,10 +1,14 @@
 ---
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/public-sans';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/600.css';
+// Self-hosted fonts, latin subset only. We import the specific latin woff2
+// files (not the package CSS, which also pulls latin-ext + vietnamese) so the
+// build only ships the glyphs the ES/EN copy actually uses, and so we own a
+// stable hashed URL to preload the above-the-fold display + body faces.
+import bricolageWoff2 from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2';
+import publicSansWoff2 from '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2';
+import jetBrainsMono400Woff2 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2';
+import jetBrainsMono600Woff2 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2';
 import '../styles/global.css';
-import { profile, SITE, type Locale } from '../data/profile';
+import { profile, SITE, STORE_LINKS, type Locale } from '../data/profile';
 
 interface Props {
   locale: Locale;
@@ -13,20 +17,54 @@ interface Props {
 const { locale } = Astro.props;
 const t = profile[locale];
 
+// woff2 has universal modern-browser support, so no woff fallback is shipped.
+// font-display: swap keeps text visible during the (preloaded) font fetch.
+const fontFaces = `
+@font-face{font-family:'Bricolage Grotesque Variable';font-style:normal;font-display:swap;font-weight:200 800;src:url(${bricolageWoff2}) format('woff2-variations');}
+@font-face{font-family:'Public Sans Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${publicSansWoff2}) format('woff2-variations');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:400;src:url(${jetBrainsMono400Woff2}) format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:600;src:url(${jetBrainsMono600Woff2}) format('woff2');}
+`;
+
 const site = Astro.site ?? new URL('https://pachperdev.dev');
 const canonical = new URL(locale === 'es' ? '/' : '/en/', site);
 const alternateEs = new URL('/', site);
 const alternateEn = new URL('/en/', site);
+const ogImage = new URL('/og.png', site);
+const ogImageAlt =
+  locale === 'es'
+    ? 'Mauricio Pacheco — Mobile Tech Lead. Construyo las apps financieras que están abriendo el crédito en Latinoamérica.'
+    : 'Mauricio Pacheco — Mobile Tech Lead. I build the financial apps opening up credit across Latin America.';
 
-const jsonLd = {
+// Structured data: an enriched Person plus the two shipped apps as
+// SoftwareApplication nodes. Creditop lists Mauricio as author (he built it);
+// Mi Bancolombia does not (team work — per the content rules), it is only
+// linked to via its store URLs.
+const knowsAbout = [
+  'Flutter',
+  'Dart',
+  'Kotlin',
+  'Swift',
+  'Mobile app development',
+  'Clean Architecture',
+  'Fintech',
+  'Digital banking',
+  'Payment systems',
+  'CI/CD',
+  'AI-assisted development',
+];
+
+const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: SITE.name,
   alternateName: SITE.shortName,
   jobTitle: SITE.jobTitle,
   email: `mailto:${SITE.email}`,
-  url: site.toString(),
+  url: new URL(locale === 'en' ? '/en/' : '/', site).toString(),
+  image: ogImage.toString(),
   sameAs: [SITE.linkedin, SITE.github],
+  knowsAbout,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Cali',
@@ -42,6 +80,29 @@ const jsonLd = {
   },
   knowsLanguage: ['es', 'en'],
 };
+
+const creditopLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Creditop',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'iOS, Android',
+  author: { '@type': 'Person', name: SITE.name },
+  url: STORE_LINKS.creditopAppStore,
+  sameAs: [STORE_LINKS.creditopAppStore, STORE_LINKS.creditopPlay],
+};
+
+const bancolombiaLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Mi Bancolombia',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'iOS, Android',
+  url: STORE_LINKS.bancolombiaAppStore,
+  sameAs: [STORE_LINKS.bancolombiaAppStore, STORE_LINKS.bancolombiaPlay],
+};
+
+const structuredData = [personLd, creditopLd, bancolombiaLd];
 ---
 
 <!doctype html>
@@ -49,6 +110,14 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Preload the above-the-fold faces: the LCP element is the hero <h1>
+         (Bricolage display), with the body copy in Public Sans right beside
+         it. Latin-only, self-hosted, font-display: swap. -->
+    <link rel="preload" href={bricolageWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={publicSansWoff2} as="font" type="font/woff2" crossorigin />
+    <style is:global set:html={fontFaces}></style>
+
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description} />
     <meta name="author" content={SITE.name} />
@@ -70,14 +139,24 @@ const jsonLd = {
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={t.meta.ogLocale} />
     <meta property="og:locale:alternate" content={locale === 'es' ? 'en_US' : 'es_CO'} />
-    <!-- TODO: add og:image (1200x630 branded card) once the asset exists. -->
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={t.meta.title} />
     <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {
+      structuredData.map((node) => (
+        <script type="application/ld+json" set:html={JSON.stringify(node)} />
+      ))
+    }
 
     <!-- Theme bootstrap: runs before first paint to avoid a flash.
          Dark is THE default for everyone, regardless of OS preference;

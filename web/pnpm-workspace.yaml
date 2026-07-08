@@ -5,6 +5,6 @@ minimumReleaseAge: 10080
 # Dependency lifecycle scripts stay blocked (pnpm default). esbuild and sharp
 # ship platform binaries via optionalDependencies, so their install scripts
 # are not needed.
-allowBuilds:
-  esbuild: false
-  sharp: false
+# No dependency is allowed to run lifecycle scripts (pnpm blocks them by
+# default; the empty allowlist makes that intent explicit).
+onlyBuiltDependencies: []

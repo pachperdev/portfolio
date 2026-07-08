@@ -822,25 +822,50 @@ const APP_URL = '/app/index.html?embed=1';
   };
 
   const phones = document.querySelectorAll<HTMLElement>('[data-phone]');
+  const primaryPhone = phones[0];
+
+  // Warm the Flutter embed the first time a visitor signals intent — hovering
+  // or touching a launch control. A single prefetch link primes the browser
+  // cache for /app/index.html so the actual tap starts booting sooner.
+  // Safe before integration: a prefetch that 404s is silently discarded, and
+  // launchApp still HEAD-checks /app/ before it embeds anything.
+  let warmed = false;
+  const warmApp = () => {
+    if (warmed || !primaryPhone) return;
+    warmed = true;
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.as = 'document';
+    link.href = primaryPhone.dataset.appUrl ?? '/app/index.html?embed=1';
+    document.head.appendChild(link);
+  };
+
+  const warmOn = (el: Element | null) => {
+    if (!el) return;
+    el.addEventListener('pointerenter', warmApp, { once: true, passive: true });
+    el.addEventListener('touchstart', warmApp, { once: true, passive: true });
+  };
 
   for (const phone of phones) {
-    phone
-      .querySelector<HTMLButtonElement>('[data-phone-run]')
-      ?.addEventListener('click', () => {
-        centerPhone(phone);
-        void launchApp(phone);
-      });
+    const runButton =
+      phone.querySelector<HTMLButtonElement>('[data-phone-run]');
+    warmOn(runButton);
+    runButton?.addEventListener('click', () => {
+      centerPhone(phone);
+      void launchApp(phone);
+    });
   }
 
   // The hero CTA (and any other anchor pointing at the demo) shares the
   // exact same flow: center the frame, then launch — or just re-center
   // when the app is already running. Stays a real link, so keyboard and
-  // no-JS visitors keep the plain anchor behavior.
-  const primaryPhone = phones[0];
+  // no-JS visitors keep the plain anchor behavior. Hovering it also warms
+  // the embed, same as the poster button.
   if (primaryPhone) {
     for (const trigger of document.querySelectorAll<HTMLAnchorElement>(
       'a[href="#phone-demo"]'
     )) {
+      warmOn(trigger);
       trigger.addEventListener('click', (event) => {
         event.preventDefault();
         centerPhone(primaryPhone);
