@@ -1,0 +1,30 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommits"
+  ],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "rangeStrategy": "pin",
+  "npm": {
+    "enabled": true
+  },
+  "pub": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "Group minor and patch updates per manager to keep review batches small.",
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "minor and patch"
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "description": "Security fixes are prioritized and skip the grouped batching.",
+    "labels": ["security"],
+    "prPriority": 10
+  },
+  "osvVulnerabilityAlerts": true
+}

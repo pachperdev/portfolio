@@ -1,0 +1,116 @@
+# CI — build gate for the Astro web site and the Flutter app.
+# Runs on every push and pull request targeting main.
+#
+# Two independent jobs so a failure in one platform doesn't mask the other:
+#   web  — Astro 7.x static build (pnpm 11, frozen lockfile)
+#   app  — Flutter 3.41.x app (analyze, test, web build)
+#
+# All third-party actions are pinned by major version.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Cancel superseded runs on the same ref to save CI minutes.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least-privilege default token: this workflow only reads the repo.
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Web (Astro)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      # pnpm must be installed before setup-node so the pnpm cache can resolve.
+      # No `packageManager` field is set in web/package.json, so pin here.
+      - name: Set up pnpm 11
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      # Frozen lockfile: CI never mutates the lockfile — reproducible installs
+      # that match exactly what review saw.
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Supply-chain visibility. Non-blocking on purpose: advisories can appear
+      # faster than upstream fixes, and our primary defenses are the committed
+      # lockfile + 7-day minimumReleaseAge quarantine (see SECURITY.md), not this
+      # gate. We want the report surfaced without hard-failing unrelated PRs.
+      - name: Audit dependencies (advisory)
+        run: pnpm audit --audit-level high
+        continue-on-error: true
+
+      - name: Build site
+        run: pnpm build
+
+      # Note: this artifact has no /app/ (Flutter embed) — the poster fallback
+      # keeps the site functional; deploy-pages.yml does the full integration.
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: web/dist
+          if-no-files-found: error
+          retention-days: 7
+
+  app:
+    name: App (Flutter)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Resolve the Flutter version from the FVM pin (app/.fvmrc) so CI always
+      # matches local dev. Falls back to the hardcoded DEFAULT when the pin is
+      # absent — keep DEFAULT in sync with app/.fvmrc.
+      - name: Resolve Flutter version
+        id: flutter
+        run: |
+          DEFAULT=3.41.5
+          if [ -f app/.fvmrc ]; then
+            VERSION="$(jq -r '.flutter // empty' app/.fvmrc)"
+          fi
+          echo "version=${VERSION:-$DEFAULT}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.flutter.outputs.version }}
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        working-directory: app
+        run: flutter pub get
+
+      - name: Analyze
+        working-directory: app
+        run: flutter analyze
+
+      - name: Test
+        working-directory: app
+        run: flutter test
+
+      # Mirrors the integration build the site embeds (served under /app/).
+      - name: Build web (release)
+        working-directory: app
+        run: flutter build web --release --base-href /app/
