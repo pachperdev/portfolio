@@ -727,64 +727,125 @@ const APP_URL = '/app/index.html?embed=1';
   const SPLASH_MIN_MS = 2000;
   const SPLASH_FADE_MS = 350;
 
-  for (const phone of document.querySelectorAll<HTMLElement>('[data-phone]')) {
+  /**
+   * Vertically center the phone in the space below the sticky header.
+   * block:'center' alone ignores the header overlay, which leaves the
+   * notch tucked under the nav on shorter viewports.
+   */
+  const centerPhone = (phone: HTMLElement) => {
+    const headerHeight =
+      document.querySelector<HTMLElement>('.nav-shell')?.offsetHeight ?? 0;
+    const available = window.innerHeight - headerHeight;
+    const phoneHeight = phone.offsetHeight;
+
+    // Document-space top from the offsetParent chain: offsetTop ignores CSS
+    // transforms, so an in-flight scroll-reveal translate (e.g. clicking the
+    // hero CTA during the entrance animation) cannot skew the target.
+    let documentTop = 0;
+    for (
+      let el: HTMLElement | null = phone;
+      el;
+      el = el.offsetParent as HTMLElement | null
+    ) {
+      documentTop += el.offsetTop;
+    }
+
+    // Center within the visible band; if the phone is taller than the
+    // band, pin its top just below the header so the notch stays visible.
+    const targetTop =
+      phoneHeight >= available
+        ? headerHeight
+        : headerHeight + (available - phoneHeight) / 2;
+
+    // Clamp to the document start: on very tall viewports the hero phone
+    // sits in the first screenful and exact centering would need negative
+    // scroll — the frame is fully visible there anyway.
+    window.scrollTo({
+      top: Math.max(0, documentTop - targetTop),
+      behavior: REDUCED_MOTION ? 'auto' : 'smooth',
+    });
+  };
+
+  /** Start the splash + iframe chain. No-op if already running or loaded. */
+  const launchApp = async (phone: HTMLElement) => {
+    if (
+      phone.classList.contains('is-loading') ||
+      phone.classList.contains('is-app')
+    ) {
+      return;
+    }
+
     const screen = phone.querySelector<HTMLElement>('[data-phone-screen]');
-    const runButton = phone.querySelector<HTMLButtonElement>('[data-phone-run]');
     const loading = phone.querySelector<HTMLElement>('[data-phone-loading]');
     const splash = phone.querySelector<HTMLElement>('[data-phone-splash]');
+    if (!screen) return;
 
-    if (!screen || !runButton) continue;
+    const appUrl = phone.dataset.appUrl ?? '/app/index.html?embed=1';
+    phone.classList.add('is-loading');
+    loading?.removeAttribute('hidden');
 
-    runButton.addEventListener('click', async () => {
-      if (phone.classList.contains('is-loading') || phone.classList.contains('is-app')) {
-        return;
-      }
-
-      // Center the frame in the viewport so the launch happens on stage.
-      phone.scrollIntoView({
-        behavior: REDUCED_MOTION ? 'auto' : 'smooth',
-        block: 'center',
-      });
-
-      const appUrl = phone.dataset.appUrl ?? '/app/index.html?embed=1';
-      phone.classList.add('is-loading');
-      loading?.removeAttribute('hidden');
-
-      // Preflight: if the Flutter build has not been integrated yet,
-      // keep the poster instead of embedding a 404 page.
-      try {
-        const response = await fetch(appUrl, { method: 'HEAD' });
-        if (!response.ok) throw new Error(`app not available: ${response.status}`);
-      } catch {
-        phone.classList.remove('is-loading');
-        loading?.setAttribute('hidden', '');
-        return;
-      }
-
-      // Coin splash covers the screen while the real app boots behind it.
-      loading?.setAttribute('hidden', '');
-      splash?.removeAttribute('hidden');
-
-      const iframe = document.createElement('iframe');
-      iframe.src = appUrl;
-      iframe.title = phone.dataset.iframeTitle ?? 'Portfolio Flutter app';
-      iframe.className = 'phone-iframe';
-      iframe.setAttribute('allow', 'clipboard-write');
-
-      const appLoaded = new Promise<void>((resolve) => {
-        iframe.addEventListener('load', () => resolve(), { once: true });
-      });
-      const splashFloor = new Promise<void>((resolve) => {
-        setTimeout(resolve, SPLASH_MIN_MS);
-      });
-
-      screen.appendChild(iframe);
-      await Promise.all([appLoaded, splashFloor]);
-
+    // Preflight: if the Flutter build has not been integrated yet,
+    // keep the poster instead of embedding a 404 page.
+    try {
+      const response = await fetch(appUrl, { method: 'HEAD' });
+      if (!response.ok) throw new Error(`app not available: ${response.status}`);
+    } catch {
       phone.classList.remove('is-loading');
-      phone.classList.add('is-app');
-      splash?.classList.add('is-out');
-      setTimeout(() => splash?.setAttribute('hidden', ''), SPLASH_FADE_MS);
+      loading?.setAttribute('hidden', '');
+      return;
+    }
+
+    // Coin splash covers the screen while the real app boots behind it.
+    loading?.setAttribute('hidden', '');
+    splash?.removeAttribute('hidden');
+
+    const iframe = document.createElement('iframe');
+    iframe.src = appUrl;
+    iframe.title = phone.dataset.iframeTitle ?? 'Portfolio Flutter app';
+    iframe.className = 'phone-iframe';
+    iframe.setAttribute('allow', 'clipboard-write');
+
+    const appLoaded = new Promise<void>((resolve) => {
+      iframe.addEventListener('load', () => resolve(), { once: true });
     });
+    const splashFloor = new Promise<void>((resolve) => {
+      setTimeout(resolve, SPLASH_MIN_MS);
+    });
+
+    screen.appendChild(iframe);
+    await Promise.all([appLoaded, splashFloor]);
+
+    phone.classList.remove('is-loading');
+    phone.classList.add('is-app');
+    splash?.classList.add('is-out');
+    setTimeout(() => splash?.setAttribute('hidden', ''), SPLASH_FADE_MS);
+  };
+
+  const phones = document.querySelectorAll<HTMLElement>('[data-phone]');
+
+  for (const phone of phones) {
+    phone
+      .querySelector<HTMLButtonElement>('[data-phone-run]')
+      ?.addEventListener('click', () => {
+        centerPhone(phone);
+        void launchApp(phone);
+      });
+  }
+
+  // The hero CTA (and any other anchor pointing at the demo) shares the
+  // exact same flow: center the frame, then launch — or just re-center
+  // when the app is already running. Stays a real link, so keyboard and
+  // no-JS visitors keep the plain anchor behavior.
+  const primaryPhone = phones[0];
+  if (primaryPhone) {
+    for (const trigger of document.querySelectorAll<HTMLAnchorElement>(
+      'a[href="#phone-demo"]'
+    )) {
+      trigger.addEventListener('click', (event) => {
+        event.preventDefault();
+        centerPhone(primaryPhone);
+        void launchApp(primaryPhone);
+      });
+    }
   }
 </script>
