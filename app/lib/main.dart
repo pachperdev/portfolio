@@ -15,7 +15,7 @@ void main() {
 /// Minimum top inset when the app runs inside the portfolio site's phone
 /// frame: the frame's CSS notch pill overlays the top of the iframe, so the
 /// content must start below it.
-const double _embedTopInset = 56;
+const double _embedTopInset = 44;
 
 /// The site loads the embedded app as /app/index.html?embed=1.
 bool _detectEmbedded() => kIsWeb && Uri.base.queryParameters['embed'] == '1';

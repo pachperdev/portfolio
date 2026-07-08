@@ -19,7 +19,7 @@ void main() {
     expect(find.text('Trayectoria'), findsWidgets);
 
     // Standalone (non-embedded): no extra top inset is injected.
-    expect(tester.getTopLeft(find.text('PORTAFOLIO')).dy, lessThan(56));
+    expect(tester.getTopLeft(find.text('PORTAFOLIO')).dy, lessThan(44));
 
     // Visit every tab; overflow or build errors would fail the test.
     final tabs = ['Trayectoria', 'Proyectos', 'Skills', 'Llaves', 'Inicio'];
@@ -75,7 +75,7 @@ void main() {
     // notch region on every screen (home shown here).
     expect(
       tester.getTopLeft(find.text('PORTAFOLIO')).dy,
-      greaterThanOrEqualTo(56),
+      greaterThanOrEqualTo(44),
     );
     expect(find.text('Mauricio Andrés Pacheco Pérez'), findsOneWidget);
   });

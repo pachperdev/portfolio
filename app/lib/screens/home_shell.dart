@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
+import '../theme/app_theme.dart';
 import 'experience_screen.dart';
 import 'home_screen.dart';
 import 'keys_screen.dart';
@@ -48,36 +49,44 @@ class _HomeShellState extends State<HomeShell> {
           ),
         ),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: _goTo,
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home_rounded),
-            label: strings.tabHome,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.work_outline_rounded),
-            selectedIcon: const Icon(Icons.work_rounded),
-            label: strings.tabExperience,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.rocket_launch_outlined),
-            selectedIcon: const Icon(Icons.rocket_launch_rounded),
-            label: strings.tabProjects,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.bolt_outlined),
-            selectedIcon: const Icon(Icons.bolt_rounded),
-            label: strings.tabSkills,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.key_outlined),
-            selectedIcon: const Icon(Icons.key_rounded),
-            label: strings.tabKeys,
-          ),
-        ],
+      // The surface-colored wrapper adds breathing room below the selected
+      // item's pill (e.g. against the embed phone frame's bottom edge). The
+      // NavigationBar still consumes the device bottom safe-area internally,
+      // so this fixed inset composes with — never duplicates — that padding.
+      bottomNavigationBar: Container(
+        color: AppColors.surface,
+        padding: const EdgeInsets.only(bottom: 8),
+        child: NavigationBar(
+          selectedIndex: _index,
+          onDestinationSelected: _goTo,
+          destinations: [
+            NavigationDestination(
+              icon: const Icon(Icons.home_outlined),
+              selectedIcon: const Icon(Icons.home_rounded),
+              label: strings.tabHome,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.work_outline_rounded),
+              selectedIcon: const Icon(Icons.work_rounded),
+              label: strings.tabExperience,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.rocket_launch_outlined),
+              selectedIcon: const Icon(Icons.rocket_launch_rounded),
+              label: strings.tabProjects,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.bolt_outlined),
+              selectedIcon: const Icon(Icons.bolt_rounded),
+              label: strings.tabSkills,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.key_outlined),
+              selectedIcon: const Icon(Icons.key_rounded),
+              label: strings.tabKeys,
+            ),
+          ],
+        ),
       ),
     );
   }
