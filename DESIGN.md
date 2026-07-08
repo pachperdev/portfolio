@@ -114,3 +114,22 @@ Type rules: running text ≤ 68ch; headings `text-wrap: balance`; section eyebro
 2. `pnpm build` in `web/` → verify dist, links, both locales.
 3. Visual verification in a real browser (both themes, mobile viewport, embed works on tap).
 4. Git: single repo at `portfolio/`, work-unit commits, conventional commit messages, no AI attribution.
+
+## Status — Round 3 (excellence pass)
+
+Changelog note. Round 3 hardened platform currency, operability, and security
+without changing the approved visual design or narrative. The specification above
+remains the source of truth for design and content.
+
+- **Platform versions.** Web upgraded to **Astro 7.x** (from 5.x); app upgraded to
+  **Flutter 3.41.5 via FVM** (pinned in `app/.fvmrc`) and refactored into a
+  feature-first `lib/src/` layout (`core/` + `features/`) — still no
+  state-management package (`ValueNotifier` / `InheritedWidget` only).
+- **CI/CD.** Added `.github/workflows/ci.yml` (web build + Flutter
+  analyze/test/build on push and PR to `main`, with `web/dist` artifact upload)
+  and `.github/workflows/deploy-pages.yml` (manual GitHub Pages deploy of the
+  integrated site).
+- **Security & docs.** Added `SECURITY.md` (supply-chain policy + reporting),
+  `renovate.json` (npm + pub updates under the same 7-day quarantine), a root
+  `.nvmrc` (Node 24), and expanded the README with an architecture overview and
+  deploy how-to.
