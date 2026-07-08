@@ -310,7 +310,7 @@ export const profile: Record<Locale, LocaleContent> = {
           description:
             'Sitio estático en Astro con una app Flutter real embebida en un iPhone: la misma base de código compila a Android, iOS y web. Rápido para el clic de 30 segundos de un reclutador, interactivo para quien quiere ver más.',
           tags: ['Astro', 'Flutter Web', 'TypeScript', 'Vanilla JS'],
-          links: [{ label: 'GitHub', href: SITE.github }],
+          links: [{ label: 'GitHub', href: 'https://github.com/pachperdev/portfolio' }],
         },
       ],
     },
@@ -590,7 +590,7 @@ export const profile: Record<Locale, LocaleContent> = {
           description:
             'A static Astro site with a real Flutter app embedded in an iPhone frame: the same codebase compiles to Android, iOS, and web. Fast for the 30-second recruiter click, interactive for anyone who wants more.',
           tags: ['Astro', 'Flutter Web', 'TypeScript', 'Vanilla JS'],
-          links: [{ label: 'GitHub', href: SITE.github }],
+          links: [{ label: 'GitHub', href: 'https://github.com/pachperdev/portfolio' }],
         },
       ],
     },

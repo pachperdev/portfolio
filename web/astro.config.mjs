@@ -2,9 +2,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// TODO: domain not purchased yet — update `site` when pachperdev.dev is live.
+// TODO: swap to the custom domain (e.g. https://pachperdev.dev) when purchased —
+// Cloudflare custom domains attach to the same Pages project, no redeploy needed.
 export default defineConfig({
-  site: 'https://pachperdev.dev',
+  site: 'https://pachperdev.pages.dev',
   output: 'static',
   trailingSlash: 'ignore',
   i18n: {
