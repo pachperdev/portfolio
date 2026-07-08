@@ -125,10 +125,12 @@ remains the source of truth for design and content.
   **Flutter 3.41.5 via FVM** (pinned in `app/.fvmrc`) and refactored into a
   feature-first `lib/src/` layout (`core/` + `features/`) — still no
   state-management package (`ValueNotifier` / `InheritedWidget` only).
-- **CI/CD.** Added `.github/workflows/ci.yml` (web build + Flutter
+- **CI/CD & hosting.** Added `.github/workflows/ci.yml` (web build + Flutter
   analyze/test/build on push and PR to `main`, with `web/dist` artifact upload)
-  and `.github/workflows/deploy-pages.yml` (manual GitHub Pages deploy of the
-  integrated site).
+  and `.github/workflows/deploy.yml` (builds the integrated site in Actions and
+  deploys it to **Cloudflare Pages** — project `pachperdev`,
+  https://pachperdev.pages.dev — on push to `main`). `site` now points at the
+  pages.dev origin until the custom domain is purchased.
 - **Security & docs.** Added `SECURITY.md` (supply-chain policy + reporting),
   `renovate.json` (npm + pub updates under the same 7-day quarantine), a root
   `.nvmrc` (Node 24), and expanded the README with an architecture overview and

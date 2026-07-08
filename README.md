@@ -5,9 +5,9 @@ in an iPhone frame — "the portfolio IS the demo". The same Flutter codebase sh
 to Android and iOS.
 
 <!--
-CI badges — uncomment once the repo is public (update the owner/repo slug):
+CI badges — uncomment once the repo is public:
 [![CI](https://github.com/pachperdev/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/pachperdev/portfolio/actions/workflows/ci.yml)
-[![Deploy](https://github.com/pachperdev/portfolio/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/pachperdev/portfolio/actions/workflows/deploy-pages.yml)
+[![Deploy](https://github.com/pachperdev/portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/pachperdev/portfolio/actions/workflows/deploy.yml)
 -->
 
 ## Structure
@@ -85,19 +85,39 @@ cd ../web && pnpm build   # final site in web/dist/
 
 ## Deploy
 
-`.github/workflows/deploy-pages.yml` deploys the integrated site to GitHub Pages:
-it builds the Flutter app, copies it into `web/public/app/`, runs the Astro build,
-and publishes `web/dist`.
+Hosting: **Cloudflare Pages**, project `pachperdev` → https://pachperdev.pages.dev
+(the embedded app is also reachable standalone at https://pachperdev.pages.dev/app/).
 
-It is **manual-only** (`workflow_dispatch`) for now — run it from the repo's
-Actions tab. To enable automatic deploys once the repo is public and the domain
-is decided, follow the comment block at the top of that workflow (uncomment the
-`push` trigger, set Pages source to "GitHub Actions", and reconcile the base path
-if serving from a project subpath).
+`.github/workflows/deploy.yml` runs on every push to `main` (and on manual
+`workflow_dispatch`): it builds the Flutter app, copies it into
+`web/public/app/`, runs the Astro build, and publishes `web/dist` with Wrangler.
+The build happens in Actions because Cloudflare's build image has no Flutter
+toolchain — Cloudflare only receives the finished artifact.
+
+### One-time setup (human steps)
+
+1. Create a Cloudflare account (free plan is enough).
+2. Create the Pages project — **Direct Upload / Wrangler** type, named
+   `pachperdev` (dashboard: Workers & Pages → Create → Pages → Direct Upload, or
+   `wrangler pages project create pachperdev`).
+3. Create an API token with the **Cloudflare Pages — Edit** permission
+   (dashboard: My Profile → API Tokens → Create Token).
+4. Copy your **Account ID** (dashboard: Workers & Pages overview, right sidebar).
+5. Add both as GitHub repo secrets:
+
+   ```sh
+   gh secret set CLOUDFLARE_API_TOKEN
+   gh secret set CLOUDFLARE_ACCOUNT_ID
+   ```
+
+When a custom domain is purchased, attach it to the same Pages project
+(Cloudflare handles DNS + TLS) — subdomains like `app.<domain>` become an option
+too. Update `site` in `web/astro.config.mjs` and the sitemap URL in
+`web/public/robots.txt` at that point.
 
 **Any static host works too.** After the build & integrate steps above,
-`web/dist/` is a plain static bundle — drop it on Netlify, Cloudflare Pages,
-Vercel (static), S3 + CloudFront, or any file server.
+`web/dist/` is a plain static bundle — drop it on Netlify, Vercel (static),
+S3 + CloudFront, or any file server.
 
 ## Supply-chain security
 
@@ -109,7 +129,9 @@ the same quarantine.
 
 ## Pending
 
-- Purchase the domain and update `site` in `web/astro.config.mjs` and
-  `web/public/robots.txt`.
+- Complete the one-time Cloudflare setup above (project + secrets), then push to
+  `main` to go live at https://pachperdev.pages.dev.
+- Purchase the custom domain, attach it to the Pages project, and update `site`
+  in `web/astro.config.mjs` and the sitemap URL in `web/public/robots.txt`.
 - Publish this repo, uncomment the CI badges above, and update the portfolio
   project card link.
