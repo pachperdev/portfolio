@@ -73,6 +73,44 @@ const APP_URL = '/app/index.html?embed=1';
 
       <p class="poster-loading" data-phone-loading hidden>{t.loading}</p>
     </div>
+
+    <!-- Splash: covers the screen with a spinning gold coin while the
+         real Flutter app boots behind it. Front: MP monogram. Back: a
+         key — the Bre-B wink that matches the contact section. -->
+    <div class="splash" data-phone-splash hidden>
+      <div class="splash-bg" aria-hidden="true">
+        <span class="splash-bloom"></span>
+        <span class="splash-shimmer"></span>
+        <span class="sparkle sparkle-1"></span>
+        <span class="sparkle sparkle-2"></span>
+        <span class="sparkle sparkle-3"></span>
+        <span class="sparkle sparkle-4"></span>
+        <span class="sparkle sparkle-5"></span>
+        <span class="sparkle sparkle-6"></span>
+      </div>
+      <div class="coin-stage" aria-hidden="true">
+        <div class="coin">
+          <div class="coin-face coin-front">
+            <span class="coin-monogram">{SITE.monogram}</span>
+          </div>
+          <div class="coin-face coin-back">
+            <svg
+              class="coin-key"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="7.5" cy="15.5" r="4.5"></circle>
+              <path d="m11 12 10-10M16 7l3 3"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <p class="splash-caption" role="status">{t.starting}</p>
+    </div>
   </div>
   <div class="phone-island" aria-hidden="true"></div>
 </div>
@@ -420,15 +458,280 @@ const APP_URL = '/app/index.html?embed=1';
   .phone.is-loading .poster-footer {
     visibility: hidden;
   }
+
+  /* -------------------------------------------------------------- */
+  /* Splash — 3D gold coin over deep navy while the app boots        */
+  /* -------------------------------------------------------------- */
+
+  .splash {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 6cqw, 26px);
+    background: var(--screen-bg);
+    overflow: hidden;
+    transition: opacity 0.3s ease;
+  }
+
+  /* The author display above would defeat [hidden] without this. */
+  .splash[hidden] {
+    display: none;
+  }
+
+  .splash.is-out {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .splash-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Soft gold bloom breathing behind the coin */
+  .splash-bloom {
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(
+      circle at 50% 46%,
+      rgba(233, 180, 76, 0.22),
+      rgba(233, 180, 76, 0.05) 42%,
+      transparent 68%
+    );
+    animation: splash-bloom 2.6s ease-in-out infinite alternate;
+  }
+
+  /* Slow rotating conic shimmer — a subtle vault-light sweep */
+  .splash-shimmer {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 220%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg 52deg,
+      rgba(233, 180, 76, 0.07) 78deg,
+      transparent 104deg,
+      transparent 232deg,
+      rgba(233, 180, 76, 0.05) 258deg,
+      transparent 284deg
+    );
+    animation: splash-shimmer 8s linear infinite;
+  }
+
+  .sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #f2cd7d;
+    clip-path: polygon(
+      50% 0,
+      62% 38%,
+      100% 50%,
+      62% 62%,
+      50% 100%,
+      38% 62%,
+      0 50%,
+      38% 38%
+    );
+    opacity: 0;
+    animation: splash-sparkle 2.2s ease-in-out infinite;
+  }
+
+  .sparkle-1 { top: 18%; left: 22%; animation-delay: 0.2s; }
+  .sparkle-2 { top: 26%; right: 18%; animation-delay: 0.9s; scale: 0.8; }
+  .sparkle-3 { top: 58%; left: 14%; animation-delay: 1.4s; scale: 0.7; }
+  .sparkle-4 { bottom: 24%; right: 24%; animation-delay: 0.5s; }
+  .sparkle-5 { bottom: 14%; left: 38%; animation-delay: 1.8s; scale: 0.6; }
+  .sparkle-6 { top: 40%; right: 10%; animation-delay: 1.1s; scale: 0.9; }
+
+  .coin-stage {
+    position: relative;
+    perspective: 900px;
+  }
+
+  .coin {
+    position: relative;
+    width: clamp(108px, 38cqw, 148px);
+    aspect-ratio: 1;
+    transform-style: preserve-3d;
+    /* ~3 turns with pleasant deceleration, then a gentle idle spin while
+       the app keeps booting. 1080deg = 0deg visually, so the handoff from
+       the entrance to the idle loop is seamless. */
+    animation:
+      coin-spin-in 2s cubic-bezier(0.33, 0.75, 0.35, 1),
+      coin-spin-idle 2.8s linear 2s infinite;
+  }
+
+  .coin-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: radial-gradient(
+      circle at 32% 28%,
+      #f8dc95 0%,
+      #eebc5c 34%,
+      #e9b44c 52%,
+      #c08a1e 78%,
+      #9c7010 100%
+    );
+    box-shadow:
+      inset 0 0 0 3px rgba(255, 244, 214, 0.35),
+      inset 0 0 0 9px rgba(156, 112, 16, 0.4),
+      0 12px 44px rgba(233, 180, 76, 0.35);
+  }
+
+  /* Reeded rim detail */
+  .coin-face::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+      rgba(122, 86, 10, 0.5) 0deg 2.5deg,
+      transparent 2.5deg 8deg
+    );
+    -webkit-mask: radial-gradient(circle, transparent 87%, #000 88%);
+    mask: radial-gradient(circle, transparent 87%, #000 88%);
+  }
+
+  /* Inner engraved ring */
+  .coin-face::after {
+    content: '';
+    position: absolute;
+    inset: 12%;
+    border-radius: 50%;
+    border: 2px solid rgba(122, 86, 10, 0.45);
+    box-shadow: inset 0 1px 2px rgba(255, 244, 214, 0.35);
+  }
+
+  /* A hint of thickness so the coin does not vanish edge-on */
+  .coin-front {
+    transform: translateZ(3px);
+  }
+
+  .coin-back {
+    transform: rotateY(180deg) translateZ(3px);
+    color: #1f3a5f;
+  }
+
+  .coin-monogram {
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: clamp(2rem, 12cqw, 2.8rem);
+    letter-spacing: 0.02em;
+    color: #1f3a5f;
+    text-shadow:
+      0 1px 0 rgba(255, 244, 214, 0.45),
+      0 -1px 1px rgba(90, 60, 5, 0.35);
+  }
+
+  .coin-key {
+    width: 42%;
+    height: 42%;
+    filter: drop-shadow(0 1px 0 rgba(255, 244, 214, 0.45));
+  }
+
+  .splash-caption {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: clamp(0.56rem, 2.6cqw, 0.68rem);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #e9b44c;
+  }
+
+  @keyframes coin-spin-in {
+    from {
+      transform: rotateY(0deg);
+    }
+    to {
+      transform: rotateY(1080deg);
+    }
+  }
+
+  @keyframes coin-spin-idle {
+    from {
+      transform: rotateY(0deg);
+    }
+    to {
+      transform: rotateY(360deg);
+    }
+  }
+
+  @keyframes splash-bloom {
+    from {
+      opacity: 0.65;
+      scale: 0.96;
+    }
+    to {
+      opacity: 1;
+      scale: 1.06;
+    }
+  }
+
+  @keyframes splash-shimmer {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  @keyframes splash-sparkle {
+    0%,
+    100% {
+      opacity: 0;
+      transform: scale(0.2) rotate(0deg);
+    }
+    50% {
+      opacity: 0.9;
+      transform: scale(1) rotate(90deg);
+    }
+  }
+
+  /* Reduced motion: static coin front, no spin/shimmer/sparkles;
+     the overlay still masks boot and fades out simply. */
+  @media (prefers-reduced-motion: reduce) {
+    .coin,
+    .splash-bloom {
+      animation: none;
+    }
+
+    .splash-shimmer,
+    .sparkle {
+      display: none;
+    }
+  }
 </style>
 
 <script>
   // Lazy Flutter embed: the iframe only exists after an explicit tap,
   // so the static page never pays the Flutter load cost upfront.
+  const REDUCED_MOTION = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  // Splash floor: the coin gets time to finish its entrance AND the
+  // overlay masks Flutter web boot latency (whichever lasts longer).
+  const SPLASH_MIN_MS = 2000;
+  const SPLASH_FADE_MS = 350;
+
   for (const phone of document.querySelectorAll<HTMLElement>('[data-phone]')) {
     const screen = phone.querySelector<HTMLElement>('[data-phone-screen]');
     const runButton = phone.querySelector<HTMLButtonElement>('[data-phone-run]');
     const loading = phone.querySelector<HTMLElement>('[data-phone-loading]');
+    const splash = phone.querySelector<HTMLElement>('[data-phone-splash]');
 
     if (!screen || !runButton) continue;
 
@@ -436,6 +739,12 @@ const APP_URL = '/app/index.html?embed=1';
       if (phone.classList.contains('is-loading') || phone.classList.contains('is-app')) {
         return;
       }
+
+      // Center the frame in the viewport so the launch happens on stage.
+      phone.scrollIntoView({
+        behavior: REDUCED_MOTION ? 'auto' : 'smooth',
+        block: 'center',
+      });
 
       const appUrl = phone.dataset.appUrl ?? '/app/index.html?embed=1';
       phone.classList.add('is-loading');
@@ -452,20 +761,30 @@ const APP_URL = '/app/index.html?embed=1';
         return;
       }
 
+      // Coin splash covers the screen while the real app boots behind it.
+      loading?.setAttribute('hidden', '');
+      splash?.removeAttribute('hidden');
+
       const iframe = document.createElement('iframe');
       iframe.src = appUrl;
       iframe.title = phone.dataset.iframeTitle ?? 'Portfolio Flutter app';
-      iframe.loading = 'lazy';
       iframe.className = 'phone-iframe';
       iframe.setAttribute('allow', 'clipboard-write');
 
-      iframe.addEventListener('load', () => {
-        phone.classList.remove('is-loading');
-        loading?.setAttribute('hidden', '');
-        phone.classList.add('is-app');
+      const appLoaded = new Promise<void>((resolve) => {
+        iframe.addEventListener('load', () => resolve(), { once: true });
+      });
+      const splashFloor = new Promise<void>((resolve) => {
+        setTimeout(resolve, SPLASH_MIN_MS);
       });
 
       screen.appendChild(iframe);
+      await Promise.all([appLoaded, splashFloor]);
+
+      phone.classList.remove('is-loading');
+      phone.classList.add('is-app');
+      splash?.classList.add('is-out');
+      setTimeout(() => splash?.setAttribute('hidden', ''), SPLASH_FADE_MS);
     });
   }
 </script>

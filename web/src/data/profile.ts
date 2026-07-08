@@ -78,6 +78,7 @@ export interface LocaleContent {
     posterHint: string;
     runButton: string;
     loading: string;
+    starting: string;
     iframeTitle: string;
     posterActions: string[];
     posterFeedTitle: string;
@@ -181,6 +182,7 @@ export const profile: Record<Locale, LocaleContent> = {
       posterHint: 'Vista previa · la app real corre aquí mismo',
       runButton: 'Probar la app real',
       loading: 'Cargando la app Flutter…',
+      starting: 'Iniciando la app…',
       iframeTitle: 'App Flutter del portafolio',
       posterActions: ['Experiencia', 'Proyectos', 'Skills', 'Contacto'],
       posterFeedTitle: 'Actividad reciente',
@@ -460,6 +462,7 @@ export const profile: Record<Locale, LocaleContent> = {
       posterHint: 'Preview · the real app runs right here',
       runButton: 'Run the real app',
       loading: 'Loading the Flutter app…',
+      starting: 'Starting the app…',
       iframeTitle: 'Portfolio Flutter app',
       posterActions: ['Experience', 'Projects', 'Skills', 'Contact'],
       posterFeedTitle: 'Recent activity',
