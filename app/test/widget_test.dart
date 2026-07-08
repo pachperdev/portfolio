@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:pachper_portfolio/main.dart';
+import 'package:pachper_portfolio/src/app.dart';
 
 void main() {
-  testWidgets('All screens render at 390x844 without layout errors',
-      (WidgetTester tester) async {
+  testWidgets('All screens render at 390x844 without layout errors', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(390 * 3, 844 * 3);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -24,10 +24,12 @@ void main() {
     // Visit every tab; overflow or build errors would fail the test.
     final tabs = ['Trayectoria', 'Proyectos', 'Skills', 'Llaves', 'Inicio'];
     for (final tab in tabs) {
-      await tester.tap(find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text(tab),
-      ));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text(tab),
+        ),
+      );
       // Let the tab transition finish and the outgoing screen be removed.
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pump(const Duration(seconds: 2));
@@ -40,8 +42,9 @@ void main() {
     expect(find.text('Home'), findsWidgets);
   });
 
-  testWidgets('All screens render at a narrow 320x568 without layout errors',
-      (WidgetTester tester) async {
+  testWidgets('All screens render at a narrow 320x568 without layout errors', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(320 * 2, 568 * 2);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
@@ -51,10 +54,12 @@ void main() {
 
     final tabs = ['Trayectoria', 'Proyectos', 'Skills', 'Llaves', 'Inicio'];
     for (final tab in tabs) {
-      await tester.tap(find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text(tab),
-      ));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text(tab),
+        ),
+      );
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pump(const Duration(seconds: 2));
     }
@@ -62,8 +67,9 @@ void main() {
     expect(find.text('Mauricio Andrés Pacheco Pérez'), findsOneWidget);
   });
 
-  testWidgets('Embed mode keeps headers clear of the phone-frame notch',
-      (WidgetTester tester) async {
+  testWidgets('Embed mode keeps headers clear of the phone-frame notch', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(390 * 3, 844 * 3);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
