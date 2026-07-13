@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/i18n/app_scope.dart';
 import '../../../core/models/profile.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/util/context_links.dart';
 import '../../../core/util/launcher.dart';
 
 /// Card describing one shipped project, with store/repo links.
@@ -13,7 +14,15 @@ class ProjectCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final language = AppScope.of(context).language;
+    final scope = AppScope.of(context);
+    final language = scope.language;
+    // The portfolio meta-card gains a context-aware link that never points
+    // to where the visitor already is (full screen when embedded, the site
+    // otherwise).
+    final links = <ProjectLink>[
+      ...project.links,
+      if (project.isPortfolio) portfolioContextLink(embedded: scope.embedded),
+    ];
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
@@ -127,7 +136,7 @@ class ProjectCard extends StatelessWidget {
                   spacing: 10,
                   runSpacing: 10,
                   children: [
-                    for (final link in project.links)
+                    for (final link in links)
                       OutlinedButton.icon(
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppColors.gold,
@@ -145,7 +154,7 @@ class ProjectCard extends StatelessWidget {
                         ),
                         onPressed: () => openExternal(context, link.url),
                         icon: Icon(link.icon, size: 18),
-                        label: Text(link.label),
+                        label: Text(link.label.of(language)),
                       ),
                   ],
                 ),

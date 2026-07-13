@@ -12,6 +12,7 @@ class AppScope extends InheritedWidget {
     super.key,
     required this.language,
     required this.onLanguageChanged,
+    this.embedded = false,
     required super.child,
   });
 
@@ -20,6 +21,10 @@ class AppScope extends InheritedWidget {
 
   /// Callback invoked by the language toggle to switch languages.
   final ValueChanged<AppLanguage> onLanguageChanged;
+
+  /// True when the app runs inside the marketing site's phone frame
+  /// (loaded as `/app/index.html?embed=1`).
+  final bool embedded;
 
   /// UI chrome strings for the active [language].
   AppStrings get strings => AppStrings.of(language);
@@ -32,5 +37,6 @@ class AppScope extends InheritedWidget {
   }
 
   @override
-  bool updateShouldNotify(AppScope oldWidget) => language != oldWidget.language;
+  bool updateShouldNotify(AppScope oldWidget) =>
+      language != oldWidget.language || embedded != oldWidget.embedded;
 }

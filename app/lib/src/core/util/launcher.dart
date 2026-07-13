@@ -13,6 +13,9 @@ Future<void> openExternal(BuildContext context, String url) async {
     launched = await launchUrl(
       Uri.parse(url),
       mode: LaunchMode.externalApplication,
+      // On web, always open in a new tab so the embedded app (inside the
+      // site's phone frame) is never navigated away.
+      webOnlyWindowName: '_blank',
     );
   } on Exception {
     launched = false;

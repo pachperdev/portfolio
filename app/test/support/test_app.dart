@@ -22,15 +22,18 @@ void useViewport(WidgetTester tester, [Size size = kTestViewport]) {
 }
 
 /// Wraps a feature [screen] with the theme and an [AppScope] for [language],
-/// mirroring the real widget ancestry so `AppScope.of` resolves.
+/// mirroring the real widget ancestry so `AppScope.of` resolves. Set
+/// [embedded] to simulate running inside the marketing site's phone frame.
 Widget wrapScreen(
   Widget screen, {
   AppLanguage language = AppLanguage.es,
   ValueChanged<AppLanguage>? onLanguageChanged,
+  bool embedded = false,
 }) {
   return AppScope(
     language: language,
     onLanguageChanged: onLanguageChanged ?? _noop,
+    embedded: embedded,
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark(),
@@ -49,9 +52,12 @@ Future<void> pumpScreen(
   WidgetTester tester,
   Widget screen, {
   AppLanguage language = AppLanguage.es,
+  bool embedded = false,
 }) async {
   useViewport(tester);
-  await tester.pumpWidget(wrapScreen(screen, language: language));
+  await tester.pumpWidget(
+    wrapScreen(screen, language: language, embedded: embedded),
+  );
   await tester.pump(const Duration(seconds: 2));
 }
 

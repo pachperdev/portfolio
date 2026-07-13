@@ -51,6 +51,7 @@ class _PortfolioAppState extends State<PortfolioApp> {
     return AppScope(
       language: _language,
       onLanguageChanged: _setLanguage,
+      embedded: _embedded,
       child: MaterialApp(
         title: 'Mauricio Pacheco — Mobile Tech Lead',
         debugShowCheckedModeBanner: false,

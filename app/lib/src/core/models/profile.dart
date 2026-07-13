@@ -70,7 +70,7 @@ class EducationEntry {
   final Localized? note;
 }
 
-/// An outbound link (store or repo) on a [Project] card.
+/// An outbound link (store, repo, or site) on a [Project] card.
 class ProjectLink {
   const ProjectLink({
     required this.label,
@@ -78,7 +78,7 @@ class ProjectLink {
     required this.icon,
   });
 
-  final String label;
+  final Localized label;
   final String url;
   final IconData icon;
 }
@@ -92,6 +92,7 @@ class Project {
     required this.description,
     required this.tech,
     required this.links,
+    this.isPortfolio = false,
   });
 
   final String monogram;
@@ -100,6 +101,10 @@ class Project {
   final Localized description;
   final List<String> tech;
   final List<ProjectLink> links;
+
+  /// True for the meta-card describing this portfolio itself; its card gains
+  /// a context-aware link (full screen / site) at render time.
+  final bool isPortfolio;
 }
 
 /// A titled group of skill chips.
@@ -530,12 +535,12 @@ abstract final class ProfileData {
       ],
       links: [
         ProjectLink(
-          label: 'App Store',
+          label: Localized.same('App Store'),
           url: 'https://apps.apple.com/co/app/creditop/id6757621577',
           icon: Icons.apple,
         ),
         ProjectLink(
-          label: 'Google Play',
+          label: Localized.same('Google Play'),
           url:
               'https://play.google.com/store/apps/details?id=com.creditop.creditopmobile',
           icon: Icons.play_arrow_rounded,
@@ -564,12 +569,12 @@ abstract final class ProfileData {
       tech: ['Flutter', 'Bre-B', 'Design system', 'Coverage 90%'],
       links: [
         ProjectLink(
-          label: 'App Store',
+          label: Localized.same('App Store'),
           url: 'https://apps.apple.com/us/app/mi-bancolombia/id6526460670',
           icon: Icons.apple,
         ),
         ProjectLink(
-          label: 'Google Play',
+          label: Localized.same('Google Play'),
           url:
               'https://play.google.com/store/apps/details?id=co.com.bancolombia.personas.superapp&hl=es_CO',
           icon: Icons.play_arrow_rounded,
@@ -578,6 +583,7 @@ abstract final class ProfileData {
     ),
     Project(
       monogram: 'MP',
+      isPortfolio: true,
       name: Localized(es: 'Este portafolio', en: 'This portfolio'),
       tagline: Localized(
         es: 'El portafolio ES el demo',
@@ -586,18 +592,20 @@ abstract final class ProfileData {
       description: Localized(
         es:
             'Esta misma app: Flutter con Material 3, tema fintech oscuro y '
-            'ES/EN en vivo. Compila a web, iOS y Android desde un solo '
-            'código.',
+            'ES/EN en vivo. Un solo proyecto con dos superficies: el sitio '
+            'web y esta app Flutter — la misma base de código compila a '
+            'Android, iOS y web.',
         en:
             'This very app: Flutter with Material 3, a dark fintech theme '
-            'and live ES/EN. Compiles to web, iOS and Android from a single '
-            'codebase.',
+            'and live ES/EN. One project with two surfaces: the website and '
+            'this Flutter app — the same codebase compiles to Android, iOS '
+            'and web.',
       ),
       tech: ['Flutter web', 'Material 3', 'ES · EN'],
       links: [
         ProjectLink(
-          label: 'GitHub',
-          url: 'https://github.com/pachperdev',
+          label: Localized(es: 'Ver el código', en: 'View the code'),
+          url: 'https://github.com/pachperdev/portfolio',
           icon: Icons.code_rounded,
         ),
       ],
