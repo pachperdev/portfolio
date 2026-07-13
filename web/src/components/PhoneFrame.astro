@@ -141,6 +141,16 @@ const APP_URL = '/app/index.html?embed=1';
     container-type: inline-size;
   }
 
+  /* Desktop hero: cap the frame to the viewport height (header + hero
+     padding + caption budget ≈ 250px) so the full phone — notch to bottom
+     edge — stays above the fold. Width drives height via aspect-ratio, so
+     everything inside (poster, splash, iframe) scales with it (cqw units). */
+  @media (min-width: 920px) {
+    .phone {
+      width: min(340px, calc((100vh - 250px) * 0.4621));
+    }
+  }
+
   /* Side buttons */
   .phone-buttons::before,
   .phone-buttons::after {

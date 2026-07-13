@@ -168,7 +168,7 @@ export const profile: Record<Locale, LocaleContent> = {
     },
     hero: {
       eyebrow: 'Mobile Tech Lead · Fintech',
-      headline: 'Construyo las apps financieras que están abriendo el crédito en Latinoamérica.',
+      headline: 'Construyo las apps financieras que usan millones de colombianos.',
       sub: 'Soy Mauricio Pacheco. Fui parte del equipo que llevó las llaves Bre-B a millones de clientes de Bancolombia. Hoy lidero el desarrollo móvil de Creditop: la plataforma que conecta usuarios, comercios y entidades de crédito para crear un mundo sin barreras financieras — de Colombia hacia toda la región. Flutter · Kotlin · Swift, con una forma de trabajar AI-First.',
       ctaApp: 'Probar la app',
       ctaCv: 'Descargar CV',
@@ -448,7 +448,7 @@ export const profile: Record<Locale, LocaleContent> = {
     },
     hero: {
       eyebrow: 'Mobile Tech Lead · Fintech',
-      headline: 'I build the financial apps opening up credit across Latin America.',
+      headline: 'I build the financial apps millions of Colombians use.',
       sub: "I'm Mauricio Pacheco. I was part of the team that brought Bre-B payment keys to millions of Bancolombia customers. Today I lead mobile development at Creditop: the platform connecting users, merchants, and lenders to create a world without financial barriers — from Colombia to the wider region. Flutter · Kotlin · Swift, with an AI-First way of working.",
       ctaApp: 'Try the app',
       ctaCv: 'Download CV',
