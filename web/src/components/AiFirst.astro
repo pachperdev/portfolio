@@ -49,6 +49,13 @@ const t = profile[locale].aiFirst;
     overflow: hidden;
   }
 
+  /* Light theme: the navy→white gradient reads as a muddy blue-grey wash,
+     so swap it for a clean, barely-there warm tint on the flat surface.
+     The gold hairline border still sets the card apart. Dark is unchanged. */
+  :global([data-theme='light']) .manifesto {
+    background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+  }
+
   .manifesto::before {
     content: '';
     position: absolute;
