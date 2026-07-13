@@ -2,9 +2,10 @@
 # for 7 days (10080 minutes) before pnpm will resolve to them.
 minimumReleaseAge: 10080
 
-# Dependency lifecycle scripts stay blocked (pnpm default). esbuild and sharp
-# ship platform binaries via optionalDependencies, so their install scripts
-# are not needed.
-# No dependency is allowed to run lifecycle scripts (pnpm blocks them by
-# default; the empty allowlist makes that intent explicit).
-onlyBuiltDependencies: []
+# Explicit deny: no dependency may run lifecycle scripts. esbuild and sharp
+# work via optionalDependencies platform binaries, so their install scripts
+# are not needed. pnpm 11 requires this explicit decision (allowBuilds);
+# leaving it implicit fails fresh installs with ERR_PNPM_IGNORED_BUILDS.
+allowBuilds:
+  esbuild: false
+  sharp: false
