@@ -56,7 +56,12 @@ const t = profile[locale];
 
     <div class="hero-phone" id="phone-demo" data-reveal data-reveal-delay="2">
       <PhoneFrame locale={locale} />
-      <p class="hero-phone-caption">{t.hero.phoneCaption}</p>
+      <p class="hero-phone-caption">
+        {t.hero.phoneCaption}
+        <a class="hero-phone-link" href="/app/" target="_blank" rel="noopener">
+          {t.hero.appFullLabel}
+        </a>
+      </p>
     </div>
   </div>
 </section>
@@ -137,5 +142,17 @@ const t = profile[locale];
     color: var(--muted);
     text-align: center;
     max-width: 38ch;
+  }
+
+  .hero-phone-link {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease;
+  }
+
+  .hero-phone-link:hover {
+    color: var(--accent);
   }
 </style>
