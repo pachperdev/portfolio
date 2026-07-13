@@ -24,3 +24,7 @@ web/public/app/
 *.iml
 .idea/
 .vscode/
+
+# Local tooling / editor config — not part of the project
+.claude/
+.wrangler/
