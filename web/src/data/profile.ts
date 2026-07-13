@@ -80,6 +80,7 @@ export interface LocaleContent {
     runButton: string;
     loading: string;
     starting: string;
+    notification: string;
     iframeTitle: string;
     posterActions: string[];
     posterFeedTitle: string;
@@ -188,6 +189,7 @@ export const profile: Record<Locale, LocaleContent> = {
       runButton: 'Probar la app real',
       loading: 'Cargando la app Flutter…',
       starting: 'Iniciando la app…',
+      notification: 'Portafolio · Toca para probar la app',
       iframeTitle: 'App Flutter del portafolio',
       posterActions: ['Experiencia', 'Proyectos', 'Skills', 'Contacto'],
       posterFeedTitle: 'Actividad reciente',
@@ -474,6 +476,7 @@ export const profile: Record<Locale, LocaleContent> = {
       runButton: 'Run the real app',
       loading: 'Loading the Flutter app…',
       starting: 'Starting the app…',
+      notification: 'Portfolio · Tap to try the app',
       iframeTitle: 'Portfolio Flutter app',
       posterActions: ['Experience', 'Projects', 'Skills', 'Contact'],
       posterFeedTitle: 'Recent activity',
