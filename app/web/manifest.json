@@ -1,11 +1,11 @@
 {
-    "name": "Mauricio Pacheco — Mobile Tech Lead",
+    "name": "Mauricio Pacheco — Portfolio App",
     "short_name": "Pachper",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0B1526",
     "theme_color": "#0B1526",
-    "description": "Interactive portfolio of Mauricio Pacheco — Mobile Tech Lead (Flutter, Kotlin, Swift).",
+    "description": "Interactive portfolio app built with Flutter — Mauricio Pacheco, Mobile Tech Lead.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
