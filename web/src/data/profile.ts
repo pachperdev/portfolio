@@ -72,6 +72,7 @@ export interface LocaleContent {
     cvHref: string;
     cvAria: string;
     phoneCaption: string;
+    appFullLabel: string;
   };
   phone: {
     posterRole: string;
@@ -122,6 +123,8 @@ export interface LocaleContent {
   footer: {
     tagline: string;
     builtWith: string;
+    sourceLabel: string;
+    appLabel: string;
   };
 }
 
@@ -132,6 +135,7 @@ export const SITE = {
   email: 'pachperdev@gmail.com',
   linkedin: 'https://www.linkedin.com/in/pachperdev',
   github: 'https://github.com/pachperdev',
+  repo: 'https://github.com/pachperdev/portfolio',
   location: 'Cali, Colombia',
   jobTitle: 'Mobile Tech Lead',
 } as const;
@@ -176,6 +180,7 @@ export const profile: Record<Locale, LocaleContent> = {
       cvAria: 'Descargar CV en PDF (español)',
       phoneCaption:
         'Mi portafolio también es una app Flutter real: la misma base de código compila a Android, iOS y web.',
+      appFullLabel: 'Abrir a pantalla completa ↗',
     },
     phone: {
       posterRole: 'Mobile Tech Lead',
@@ -308,9 +313,12 @@ export const profile: Record<Locale, LocaleContent> = {
           name: 'Este portafolio',
           tagline: 'El portafolio ES el demo',
           description:
-            'Sitio estático en Astro con una app Flutter real embebida en un iPhone: la misma base de código compila a Android, iOS y web. Rápido para el clic de 30 segundos de un reclutador, interactivo para quien quiere ver más.',
+            'Un solo proyecto con dos superficies: este sitio y una app Flutter real — la misma que corre embebida en el teléfono y compila a Android/iOS. Rápido para el clic de 30 segundos de un reclutador, interactivo para quien quiere ver más.',
           tags: ['Astro', 'Flutter Web', 'TypeScript', 'Vanilla JS'],
-          links: [{ label: 'GitHub', href: 'https://github.com/pachperdev/portfolio' }],
+          links: [
+            { label: 'Ver el código', href: SITE.repo },
+            { label: 'Abrir la app completa', href: '/app/' },
+          ],
         },
       ],
     },
@@ -425,6 +433,8 @@ export const profile: Record<Locale, LocaleContent> = {
     footer: {
       tagline: 'Mobile Tech Lead · Flutter · Kotlin · Swift · Cali, Colombia',
       builtWith: 'Hecho con Astro + Flutter. El portafolio es el demo.',
+      sourceLabel: 'Código fuente',
+      appLabel: 'App',
     },
   },
   en: {
@@ -456,6 +466,7 @@ export const profile: Record<Locale, LocaleContent> = {
       cvAria: 'Download CV as PDF (English)',
       phoneCaption:
         'My portfolio is also a real Flutter app: the same codebase compiles to Android, iOS, and web.',
+      appFullLabel: 'Open full screen ↗',
     },
     phone: {
       posterRole: 'Mobile Tech Lead',
@@ -588,9 +599,12 @@ export const profile: Record<Locale, LocaleContent> = {
           name: 'This portfolio',
           tagline: 'The portfolio IS the demo',
           description:
-            'A static Astro site with a real Flutter app embedded in an iPhone frame: the same codebase compiles to Android, iOS, and web. Fast for the 30-second recruiter click, interactive for anyone who wants more.',
+            'One project, two surfaces: this site and a real Flutter app — the same one that runs embedded in the phone and compiles to Android/iOS. Fast for the 30-second recruiter click, interactive for anyone who wants more.',
           tags: ['Astro', 'Flutter Web', 'TypeScript', 'Vanilla JS'],
-          links: [{ label: 'GitHub', href: 'https://github.com/pachperdev/portfolio' }],
+          links: [
+            { label: 'View the code', href: SITE.repo },
+            { label: 'Open the full app', href: '/app/' },
+          ],
         },
       ],
     },
@@ -705,6 +719,8 @@ export const profile: Record<Locale, LocaleContent> = {
     footer: {
       tagline: 'Mobile Tech Lead · Flutter · Kotlin · Swift · Cali, Colombia',
       builtWith: 'Built with Astro + Flutter. The portfolio is the demo.',
+      sourceLabel: 'Source code',
+      appLabel: 'App',
     },
   },
 };
