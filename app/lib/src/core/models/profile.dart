@@ -178,8 +178,8 @@ abstract final class ProfileData {
       value: 9,
       suffix: 'M+',
       label: Localized(
-        es: 'Clientes del piloto Bre-B (equipo)',
-        en: 'Bre-B pilot clients (team)',
+        es: 'Clientes de Mi Bancolombia (equipo)',
+        en: 'Mi Bancolombia clients (team)',
       ),
     ),
   ];
@@ -187,7 +187,7 @@ abstract final class ProfileData {
   static const List<ActivityItem> activity = [
     ActivityItem(
       icon: Icons.rocket_launch_rounded,
-      period: 'Oct 2025',
+      period: '2025 – 2026',
       delta: '+1 app',
       title: Localized(es: 'Lanzamiento de Creditop', en: 'Creditop launch'),
       subtitle: Localized(
@@ -198,7 +198,6 @@ abstract final class ProfileData {
     ActivityItem(
       icon: Icons.key_rounded,
       period: '2024 – 2025',
-      delta: '9M+',
       title: Localized(
         es: 'Piloto Bre-B, con el equipo',
         en: 'Bre-B pilot, with the team',
@@ -244,13 +243,13 @@ abstract final class ProfileData {
   static const List<ExperienceEntry> experience = [
     ExperienceEntry(
       org: 'Creditop',
-      period: '2025 —',
+      period: '2025',
       role: Localized.same('Mobile Tech Lead'),
       location: Localized(
         es: 'Bogotá, Colombia (Remoto)',
         en: 'Bogotá, Colombia (Remote)',
       ),
-      dates: Localized(es: 'Oct 2025 – Actualidad', en: 'Oct 2025 – Present'),
+      dates: Localized(es: 'Oct 2025 – Dic 2026', en: 'Oct 2025 – Dec 2026'),
       bullets: [
         Localized(
           es:
@@ -310,19 +309,18 @@ abstract final class ProfileData {
         es: 'Medellín, Colombia (Remoto)',
         en: 'Medellín, Colombia (Remote)',
       ),
-      dates: Localized(es: 'Jun 2024 – Dic 2025', en: 'Jun 2024 – Dec 2025'),
+      dates: Localized.same('Jun 2024 – Oct 2025'),
       bullets: [
         Localized(
           es:
               'Trabajé con el equipo que construyó el front móvil del piloto '
-              'de llaves de pago de Bancolombia (Bre-B), el módulo que llevó '
-              'a 9M+ clientes del banco al sistema de pagos inmediatos del '
-              'Banco de la República (105M+ llaves a nivel nacional).',
+              'de llaves de pago de Bancolombia (Bre-B), la entrada de los '
+              'clientes del banco al sistema de pagos inmediatos del Banco '
+              'de la República.',
           en:
               "Worked with the team that built the mobile front end of "
-              "Bancolombia's payment-keys pilot (Bre-B), the module that "
-              "onboarded 9M+ bank clients to Colombia's Central Bank "
-              'instant-payments system (105M+ keys nationwide).',
+              "Bancolombia's payment-keys pilot (Bre-B), the bank's entry "
+              "point to Colombia's Central Bank instant-payments system.",
         ),
         Localized(
           es:
@@ -334,22 +332,21 @@ abstract final class ProfileData {
         ),
         Localized(
           es:
-              'Implementé Clean Architecture y patrones reactivos, '
-              'reduciendo tiempos de carga y consumo de recursos en 25%.',
+              'Apliqué Clean Architecture y patrones reactivos en módulos '
+              'de pagos.',
           en:
-              'Implemented Clean Architecture and reactive patterns, '
-              'reducing load times and resource consumption by 25%.',
+              'Applied Clean Architecture and reactive patterns in payment '
+              'modules.',
         ),
         Localized(
           es:
               'Construí widgets Flutter reutilizables sobre el design system '
-              'corporativo y elevé la cobertura de pruebas al 90% con testing '
-              'unitario, de widgets y de performance en CI/CD (GitLab CI, '
-              'Azure DevOps).',
+              'corporativo y escribí pruebas unitarias, de widgets y de '
+              'rendimiento en CI/CD (GitLab CI, Azure DevOps).',
           en:
               'Built reusable Flutter widgets on the corporate design system '
-              'and raised test coverage to 90% through unit, widget, and '
-              'performance testing in CI/CD (GitLab CI, Azure DevOps).',
+              'and wrote unit, widget, and performance tests running in '
+              'CI/CD (GitLab CI, Azure DevOps).',
         ),
       ],
     ),
@@ -401,8 +398,8 @@ abstract final class ProfileData {
       org: 'Globant',
       period: '2022',
       role: Localized(
-        es: 'Desarrollador Móvil Flutter (Prácticas)',
-        en: 'Mobile Flutter Developer (Internship)',
+        es: 'Desarrollador Móvil Flutter',
+        en: 'Mobile Flutter Developer',
       ),
       location: Localized(es: 'Colombia (Remoto)', en: 'Colombia (Remote)'),
       dates: Localized(es: 'Feb 2022 – Ago 2022', en: 'Feb 2022 – Aug 2022'),
@@ -557,16 +554,15 @@ abstract final class ProfileData {
       description: Localized(
         es:
             'Con el equipo de Capgemini para Bancolombia, trabajé en el '
-            'front móvil del piloto de llaves de pago Bre-B: el módulo que '
-            'llevó a 9M+ clientes del banco al sistema de pagos inmediatos '
-            'de Colombia.',
+            'front móvil del piloto de llaves de pago Bre-B: la entrada de '
+            'los clientes del banco al sistema de pagos inmediatos de '
+            'Colombia.',
         en:
             'With the Capgemini team for Bancolombia, I worked on the '
-            'mobile front end of the Bre-B payment-keys pilot: the module '
-            "that onboarded 9M+ bank clients to Colombia's instant-payments "
-            'system.',
+            "mobile front end of the Bre-B payment-keys pilot: the bank's "
+            "entry point to Colombia's instant-payments system.",
       ),
-      tech: ['Flutter', 'Bre-B', 'Design system', 'Coverage 90%'],
+      tech: ['Flutter', 'Bre-B', 'Design system', 'Testing'],
       links: [
         ProjectLink(
           label: Localized.same('App Store'),
@@ -578,6 +574,34 @@ abstract final class ProfileData {
           url:
               'https://play.google.com/store/apps/details?id=co.com.bancolombia.personas.superapp&hl=es_CO',
           icon: Icons.play_arrow_rounded,
+        ),
+      ],
+    ),
+    Project(
+      monogram: 'W',
+      name: Localized.same('WhatsApp Plus MCP'),
+      tagline: Localized(
+        es: 'Herramientas para agentes de IA',
+        en: 'Tools for AI agents',
+      ),
+      description: Localized(
+        es:
+            'Servidor MCP que permite a agentes como Claude operar WhatsApp. '
+            'Partí de un proyecto open source con unas 12 herramientas y lo '
+            'amplié a 67, con arquitectura modular, CI, pruebas y controles '
+            'de seguridad.',
+        en:
+            'MCP server that lets agents such as Claude operate WhatsApp. I '
+            'started from an open source project with about 12 tools and '
+            'extended it to 67, with a modular architecture, CI, tests, and '
+            'security controls.',
+      ),
+      tech: ['Go', 'Python', 'MCP', 'Claude Code', 'CI/CD'],
+      links: [
+        ProjectLink(
+          label: Localized.same('GitHub'),
+          url: 'https://github.com/pachperdev/whatsapp-plus-mcp',
+          icon: Icons.code_rounded,
         ),
       ],
     ),
@@ -648,6 +672,9 @@ abstract final class ProfileData {
         Localized.same('Dart'),
         Localized.same('Kotlin'),
         Localized.same('Swift'),
+        Localized.same('Go'),
+        Localized.same('Python'),
+        Localized.same('TypeScript'),
         Localized.same('JavaScript'),
         Localized.same('Java'),
         Localized.same('C/C++'),
@@ -691,6 +718,9 @@ abstract final class ProfileData {
     SkillGroup(
       title: Localized(es: 'IA', en: 'AI'),
       items: [
+        Localized.same('Claude Code'),
+        Localized.same('Model Context Protocol (MCP)'),
+        Localized(es: 'Orquestación de agentes', en: 'Agent orchestration'),
         Localized(
           es: 'Desarrollo asistido por IA',
           en: 'AI-assisted development',
