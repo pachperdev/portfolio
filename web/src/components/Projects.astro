@@ -17,7 +17,7 @@ const t = profile[locale].projects;
     <div class="cards">
       {
         t.items.map((project, index) => (
-          <article class="card" data-reveal data-reveal-delay={String(index % 3)}>
+          <article class="card" data-reveal data-reveal-delay={String(index % 2)}>
             <p class="card-tagline">{project.tagline}</p>
             <h3>{project.name}</h3>
             <p class="card-body">{project.description}</p>
@@ -61,7 +61,7 @@ const t = profile[locale].projects;
 
   @media (min-width: 780px) {
     .cards {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 

@@ -137,6 +137,7 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/pachperdev',
   github: 'https://github.com/pachperdev',
   repo: 'https://github.com/pachperdev/portfolio',
+  mcpRepo: 'https://github.com/pachperdev/whatsapp-plus-mcp',
   location: 'Cali, Colombia',
   jobTitle: 'Mobile Tech Lead',
 } as const;
@@ -174,7 +175,7 @@ export const profile: Record<Locale, LocaleContent> = {
     hero: {
       eyebrow: 'Mobile Tech Lead · Fintech',
       headline: 'Construyo las apps financieras que usan millones de colombianos.',
-      sub: 'Soy Mauricio Pacheco. Fui parte del equipo que llevó las llaves Bre-B a millones de clientes de Bancolombia. Hoy lidero el desarrollo móvil de Creditop: la plataforma que conecta usuarios, comercios y entidades de crédito para crear un mundo sin barreras financieras — de Colombia hacia toda la región. Flutter · Kotlin · Swift, con una forma de trabajar AI-First.',
+      sub: 'Soy Mauricio Pacheco. Fui parte del equipo que llevó las llaves Bre-B a millones de clientes de Bancolombia. Después construí la app de Creditop de cero a producción, como único responsable de mobile: la plataforma que conecta usuarios, comercios y entidades de crédito. Flutter · Kotlin · Swift, con una forma de trabajar AI-First.',
       ctaApp: 'Probar la app',
       ctaCv: 'Descargar CV',
       cvHref: '/cv/CV-Mauricio-Pacheco-ES.pdf',
@@ -210,13 +211,13 @@ export const profile: Record<Locale, LocaleContent> = {
         },
         {
           eyebrow: '02 · Creditop',
-          title: 'De cero a producción — y de Colombia a la región',
-          body: 'En Creditop lidero el desarrollo móvil y llevé la app de cero a producción pública: arquitectura (Flutter, Clean Architecture), decisiones de producto y de arquitectura en toda la cadena. Creditop conecta usuarios, comercios y entidades de crédito en una sola plataforma, con una misión clara: un mundo sin barreras financieras. La app móvil es la puerta de entrada, y el camino va de Colombia hacia toda la región.',
+          title: 'De cero a producción, con toda la app a mi cargo',
+          body: 'En Creditop fui el único responsable de mobile y llevé la app de cero a producción pública: arquitectura (Flutter, Clean Architecture), integraciones nativas, CI/CD y decisiones de producto. Creditop conecta usuarios, comercios y entidades de crédito en una sola plataforma, y la app móvil es la puerta de entrada.',
         },
         {
           eyebrow: '03 · AI-First',
           title: 'Dirijo la IA, no la sigo',
-          body: 'Trabajo AI-First: uso la inteligencia artificial como multiplicador para entregar más rápido y con más calidad. Pero el criterio técnico y las decisiones de arquitectura las lidero yo. La IA acelera la ejecución; la dirección sigue siendo humana.',
+          body: 'Trabajo AI-First: uso la inteligencia artificial como multiplicador para entregar más rápido y con más calidad. Pero el criterio técnico y las decisiones de arquitectura las lidero yo. También construyo herramientas para agentes: WhatsApp Plus MCP es un servidor MCP que amplié de unas 12 a 67 herramientas.',
         },
       ],
     },
@@ -228,7 +229,7 @@ export const profile: Record<Locale, LocaleContent> = {
           org: 'Creditop',
           role: 'Mobile Tech Lead',
           location: 'Bogotá, Colombia (Remoto)',
-          dates: 'Oct 2025 – Actualidad',
+          dates: 'Oct 2025 – Dic 2026',
           bullets: [
             'Construí la app de Creditop desde cero hasta su lanzamiento, definiendo la arquitectura (Flutter, Clean Architecture, MVVM) e integraciones nativas en Kotlin/Swift.',
             'Establecí pipelines de CI/CD con pruebas unitarias y de widgets, habilitando releases continuos en App Store y Google Play.',
@@ -241,12 +242,12 @@ export const profile: Record<Locale, LocaleContent> = {
           org: 'Capgemini',
           role: 'Desarrollador Móvil Flutter Senior',
           location: 'Medellín, Colombia (Remoto)',
-          dates: 'Jun 2024 – Dic 2025',
+          dates: 'Jun 2024 – Oct 2025',
           bullets: [
-            'Colaboré con el equipo que desarrolló el front móvil del piloto de llaves de pago de Bancolombia (Bre-B), el módulo que llevó a 9M+ clientes del banco al sistema de pagos inmediatos del Banco de la República (105M+ llaves a nivel nacional; Bancolombia ~37% de las transacciones).',
+            'Colaboré con el equipo que desarrolló el front móvil del piloto de llaves de pago de Bancolombia (Bre-B), la entrada de los clientes del banco al sistema de pagos inmediatos del Banco de la República.',
             'Integré APIs síncronas y asíncronas para transacciones seguras en flujos críticos de alta disponibilidad.',
-            'Implementé Clean Architecture y patrones reactivos, reduciendo tiempos de carga y consumo de recursos en 25%.',
-            'Construí widgets Flutter reutilizables sobre el design system corporativo y elevé la cobertura de pruebas al 90% con testing unitario, de widgets y de performance en CI/CD (GitLab CI, Azure DevOps).',
+            'Apliqué Clean Architecture y patrones reactivos en módulos de pagos.',
+            'Construí widgets Flutter reutilizables sobre el design system corporativo y escribí pruebas unitarias, de widgets y de rendimiento en CI/CD (GitLab CI, Azure DevOps).',
           ],
         },
         {
@@ -263,7 +264,7 @@ export const profile: Record<Locale, LocaleContent> = {
         },
         {
           org: 'Globant',
-          role: 'Desarrollador Móvil Flutter (Prácticas)',
+          role: 'Desarrollador Móvil Flutter',
           location: 'Colombia (Remoto)',
           dates: 'Feb 2022 – Ago 2022',
           bullets: [
@@ -312,6 +313,14 @@ export const profile: Record<Locale, LocaleContent> = {
           ],
         },
         {
+          name: 'WhatsApp Plus MCP',
+          tagline: 'Herramientas para agentes de IA',
+          description:
+            'Servidor MCP que permite a agentes como Claude operar WhatsApp. Partí de un proyecto open source con unas 12 herramientas y lo amplié a 67, con arquitectura modular, CI, pruebas y controles de seguridad.',
+          tags: ['Go', 'Python', 'MCP', 'Claude Code', 'CI/CD'],
+          links: [{ label: 'GitHub', href: SITE.mcpRepo }],
+        },
+        {
           name: 'Este portafolio',
           tagline: 'El portafolio ES el demo',
           description:
@@ -330,7 +339,7 @@ export const profile: Record<Locale, LocaleContent> = {
       groups: [
         {
           label: 'Lenguajes',
-          items: ['Dart', 'Kotlin', 'Swift', 'JavaScript', 'Java', 'C/C++'],
+          items: ['Dart', 'Kotlin', 'Swift', 'Go', 'Python', 'TypeScript', 'JavaScript', 'Java', 'C/C++'],
         },
         {
           label: 'Móvil',
@@ -368,6 +377,9 @@ export const profile: Record<Locale, LocaleContent> = {
         {
           label: 'IA',
           items: [
+            'Claude Code',
+            'Model Context Protocol (MCP)',
+            'Orquestación de agentes',
             'Desarrollo asistido por IA',
             'Ingeniería de prompts',
             'Integración de LLMs',
@@ -461,7 +473,7 @@ export const profile: Record<Locale, LocaleContent> = {
     hero: {
       eyebrow: 'Mobile Tech Lead · Fintech',
       headline: 'I build the financial apps millions of Colombians use.',
-      sub: "I'm Mauricio Pacheco. I was part of the team that brought Bre-B payment keys to millions of Bancolombia customers. Today I lead mobile development at Creditop: the platform connecting users, merchants, and lenders to create a world without financial barriers — from Colombia to the wider region. Flutter · Kotlin · Swift, with an AI-First way of working.",
+      sub: "I'm Mauricio Pacheco. I was part of the team that brought Bre-B payment keys to millions of Bancolombia customers. Then I took the Creditop app from zero to production as the sole mobile engineer: the platform connecting users, merchants, and lenders. Flutter · Kotlin · Swift, with an AI-First way of working.",
       ctaApp: 'Try the app',
       ctaCv: 'Download CV',
       cvHref: '/cv/CV-Mauricio-Pacheco-EN.pdf',
@@ -497,13 +509,13 @@ export const profile: Record<Locale, LocaleContent> = {
         },
         {
           eyebrow: '02 · Creditop',
-          title: 'From zero to production — and from Colombia to the region',
-          body: 'At Creditop I lead mobile development and took the app from zero to public production: architecture (Flutter, Clean Architecture), plus product and architecture decisions across the whole chain. Creditop connects users, merchants, and lenders on a single platform, with one clear mission: a world without financial barriers. The mobile app is the front door, and the road runs from Colombia to the wider region.',
+          title: 'From zero to production, owning the whole app',
+          body: 'At Creditop I was the sole mobile engineer and took the app from zero to public production: architecture (Flutter, Clean Architecture), native integrations, CI/CD, and product decisions. Creditop connects users, merchants, and lenders on a single platform, and the mobile app is the front door.',
         },
         {
           eyebrow: '03 · AI-First',
           title: "I direct AI — I don't follow it",
-          body: 'I work AI-First: I use artificial intelligence as a multiplier to ship faster and with higher quality. But I lead the technical judgment and the architecture decisions. AI accelerates execution; direction stays human.',
+          body: 'I work AI-First: I use artificial intelligence as a multiplier to ship faster and with higher quality. But I lead the technical judgment and the architecture decisions. I also build tools for agents: WhatsApp Plus MCP is an MCP server I extended from about 12 to 67 tools.',
         },
       ],
     },
@@ -515,7 +527,7 @@ export const profile: Record<Locale, LocaleContent> = {
           org: 'Creditop',
           role: 'Mobile Tech Lead',
           location: 'Bogotá, Colombia (Remote)',
-          dates: 'Oct 2025 – Present',
+          dates: 'Oct 2025 – Dec 2026',
           bullets: [
             'Built the Creditop mobile app from scratch to public launch, defining the architecture (Flutter, Clean Architecture, MVVM) and native integrations in Kotlin/Swift.',
             'Established CI/CD pipelines with unit and widget testing, enabling continuous releases on the App Store and Google Play.',
@@ -528,12 +540,12 @@ export const profile: Record<Locale, LocaleContent> = {
           org: 'Capgemini',
           role: 'Senior Mobile Flutter Developer',
           location: 'Medellín, Colombia (Remote)',
-          dates: 'Jun 2024 – Dec 2025',
+          dates: 'Jun 2024 – Oct 2025',
           bullets: [
-            "Worked with the team that developed the mobile front end of Bancolombia's payment-keys pilot (Bre-B), the module that onboarded 9M+ bank clients to Colombia's Central Bank instant-payments system (105M+ keys nationwide; Bancolombia ~37% of transactions).",
+            "Worked with the team that developed the mobile front end of Bancolombia's payment-keys pilot (Bre-B), the bank's entry point to Colombia's Central Bank instant-payments system.",
             'Integrated synchronous and asynchronous APIs for secure transactions across high-availability critical flows.',
-            'Implemented Clean Architecture and reactive patterns, reducing load times and resource consumption by 25%.',
-            'Built reusable Flutter widgets on the corporate design system and raised test coverage to 90% through unit, widget, and performance testing in CI/CD (GitLab CI, Azure DevOps).',
+            'Applied Clean Architecture and reactive patterns in payment modules.',
+            'Built reusable Flutter widgets on the corporate design system and wrote unit, widget, and performance tests running in CI/CD (GitLab CI, Azure DevOps).',
           ],
         },
         {
@@ -550,7 +562,7 @@ export const profile: Record<Locale, LocaleContent> = {
         },
         {
           org: 'Globant',
-          role: 'Mobile Flutter Developer (Internship)',
+          role: 'Mobile Flutter Developer',
           location: 'Colombia (Remote)',
           dates: 'Feb 2022 – Aug 2022',
           bullets: [
@@ -599,6 +611,14 @@ export const profile: Record<Locale, LocaleContent> = {
           ],
         },
         {
+          name: 'WhatsApp Plus MCP',
+          tagline: 'Tools for AI agents',
+          description:
+            'MCP server that lets agents such as Claude operate WhatsApp. I started from an open source project with about 12 tools and extended it to 67, with a modular architecture, CI, tests, and security controls.',
+          tags: ['Go', 'Python', 'MCP', 'Claude Code', 'CI/CD'],
+          links: [{ label: 'GitHub', href: SITE.mcpRepo }],
+        },
+        {
           name: 'This portfolio',
           tagline: 'The portfolio IS the demo',
           description:
@@ -617,7 +637,7 @@ export const profile: Record<Locale, LocaleContent> = {
       groups: [
         {
           label: 'Languages',
-          items: ['Dart', 'Kotlin', 'Swift', 'JavaScript', 'Java', 'C/C++'],
+          items: ['Dart', 'Kotlin', 'Swift', 'Go', 'Python', 'TypeScript', 'JavaScript', 'Java', 'C/C++'],
         },
         {
           label: 'Mobile',
@@ -655,6 +675,9 @@ export const profile: Record<Locale, LocaleContent> = {
         {
           label: 'AI',
           items: [
+            'Claude Code',
+            'Model Context Protocol (MCP)',
+            'Agent orchestration',
             'AI-assisted development',
             'Prompt engineering',
             'LLM integration',
